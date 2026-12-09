@@ -464,7 +464,6 @@ var DEFAULTS = {
   pct:35, diaRel:5, diaPag:10, contest:5, aviso:30, avisoExp:15, exp:90, alicia:12, sigilo:5,
   multa:"", seguroProf:"", seguroClin:"", inicio:"", assin:"", taxas:"clinica", taxaPct:3, tabVersao:"",
   t1n:"", t1c:"", t2n:"", t2c:"",
-  labs:[{nome:"",contato:"",itens:"",data:""},{nome:"",contato:"",itens:"",data:""}],
   chk:{}
 };
 
@@ -486,142 +485,87 @@ function build(d0){
 
   /* ---------- cabeçalho */
   title("CONTRATO PARTICULAR DE PARCERIA PARA PRESTAÇÃO AUTÔNOMA DE SERVIÇOS ODONTOLÓGICOS");
-  p("CONTRATANTE: " + V("razao","razão social da clínica") + ", pessoa jurídica de direito privado, inscrita no CNPJ nº " + V("cnpj","CNPJ da clínica") + ", com sede em " + V("end","endereço da clínica") + ", neste ato representada por " + V("repNome","representante da clínica") + ", CPF nº " + V("repCpf","CPF da representante") + ", doravante denominada CLÍNICA. Responsável técnico perante o CRO-DF: " + V("rt","nome e CRO-DF do responsável técnico") + ".");
-  p("PROFISSIONAL PARCEIRO(A): " + V("pNome","nome do profissional") + ", cirurgião(ã)-dentista, CPF nº " + V("pCpf","CPF do profissional") + ", CRO-DF nº " + V("pCro","CRO-DF") + ", residente e domiciliado(a) em " + V("pEnd","endereço do profissional") + ", e-mail " + V("pEmail","e-mail") + ", telefone " + V("pTel","telefone") + ", doravante denominado(a) PROFISSIONAL." + (d.pj ? " O PROFISSIONAL atua por meio de " + V("pjRazao","razão social da pessoa jurídica") + ", CNPJ nº " + V("pjCnpj","CNPJ da pessoa jurídica") + ", com sede em " + V("pjEnd","endereço da pessoa jurídica") + ", representada pelo(a) próprio(a) PROFISSIONAL, que responde pessoalmente pelos atos odontológicos." : ""));
-  p("As partes resolvem celebrar o presente Contrato Particular de Parceria para Prestação Autônoma de Serviços Odontológicos, de natureza civil, que se regerá pelas cláusulas e condições a seguir.");
+  p("CONTRATANTE: " + V("razao","razão social da clínica") + ", CNPJ nº " + V("cnpj","CNPJ da clínica") + ", com sede em " + V("end","endereço da clínica") + ", representada por " + V("repNome","representante da clínica") + ", CPF nº " + V("repCpf","CPF da representante") + ", doravante CLÍNICA. Responsável técnico no CRO-DF: " + V("rt","nome e CRO-DF do responsável técnico") + ".");
+  p("PROFISSIONAL: " + V("pNome","nome do profissional") + ", cirurgião(ã)-dentista, CPF nº " + V("pCpf","CPF do profissional") + ", CRO-DF nº " + V("pCro","CRO-DF") + ", residente em " + V("pEnd","endereço do profissional") + ", e-mail " + V("pEmail","e-mail") + ", telefone " + V("pTel","telefone") + "." + (d.pj ? " Atua por meio de " + V("pjRazao","razão social da pessoa jurídica") + ", CNPJ nº " + V("pjCnpj","CNPJ da pessoa jurídica") + ", sediada em " + V("pjEnd","endereço da pessoa jurídica") + ", e responde pessoalmente pelos atos odontológicos." : ""));
+  p("As partes celebram este contrato de parceria, de natureza civil, nas cláusulas a seguir.");
 
   /* ---------- 1 */
-  cl("CLÁUSULA 1. DAS DEFINIÇÕES");
-  it("1.1.", "Para a correta interpretação deste contrato, adotam-se as definições abaixo:");
-  tb([
-   ["Termo","Significado"],
-   ["PACIENTE","Pessoa atendida nas dependências da CLÍNICA, destinatária final dos serviços odontológicos."],
-   ["PLANO DE TRATAMENTO","Documento que descreve os procedimentos indicados, a sequência, o orçamento e a forma de pagamento aprovados pelo PACIENTE."],
-   ["HONORÁRIOS RECEBIDOS","Valores efetivamente pagos pelo PACIENTE à CLÍNICA por procedimento executado pessoalmente pelo PROFISSIONAL e compensados em conta da CLÍNICA (Pix, dinheiro, transferência ou crédito de cartão na data em que o valor é efetivamente disponibilizado à CLÍNICA)."],
-   ["CUSTO LABORATORIAL","Valor cobrado por laboratório de prótese, ortodontia ou serviço de laboratório terceirizado pelo trabalho feito para o procedimento do PACIENTE (por exemplo: coroas, próteses, protocolos, facetas e lentes, núcleos, onlays e inlays, placas, guias cirúrgicos, contenções e modelos), comprovado nos termos da cláusula 5.5."],
-   ["CUSTOS CLÍNICOS","Todos os demais custos da CLÍNICA, listados na cláusula 5.7, que NÃO são deduzidos do cálculo do repasse."],
-   ["BASE DE CÁLCULO", div ? "HONORÁRIOS RECEBIDOS menos o CUSTO LABORATORIAL e as taxas de meio de pagamento correspondentes (cláusula 5.3)." : "HONORÁRIOS RECEBIDOS menos o CUSTO LABORATORIAL correspondente (cláusula 5.3)."],
-   ["LABORATÓRIO HOMOLOGADO","Laboratório previamente aprovado pela CLÍNICA e listado no Anexo II, com tabela de preços conhecida."],
-   ["REGIMENTO INTERNO e POP","Normas de biossegurança, vigilância sanitária, uso das instalações e organização administrativa da CLÍNICA, entregues ao PROFISSIONAL na assinatura."],
-   ["PRONTUÁRIO","Registro clínico do PACIENTE, com anamnese, exames, diagnóstico, plano de tratamento, evolução, consentimentos e intercorrências."]
-  ], [4.2, 11.8]);
+  cl("CLÁUSULA 1. OBJETO E DEFINIÇÕES");
+  it("1.1.", "O PROFISSIONAL prestará, com autonomia, serviços odontológicos aos pacientes atendidos nas dependências da CLÍNICA, nos procedimentos do Anexo I, respeitadas sua habilitação, sua inscrição no CRO e as normas legais, sanitárias e éticas (Leis nº 4.324/1964 e 5.081/1966, Resolução CFO nº 63/2005 e Código de Ética Odontológica).");
+  it("1.2.", "O PROFISSIONAL só realiza procedimentos para os quais esteja habilitado e que constem do Anexo I. Incluir outro procedimento exige aditivo escrito.");
+  it("1.3.", "Para este contrato: (a) HONORÁRIOS RECEBIDOS são os valores efetivamente pagos pelo paciente à CLÍNICA por procedimento executado pelo PROFISSIONAL e disponibilizados em conta da CLÍNICA; (b) CUSTO LABORATORIAL é o valor cobrado por laboratório terceirizado de prótese, ortodontia ou serviço semelhante pelo trabalho do caso (coroas, próteses, protocolos, facetas e lentes, núcleos, placas, guias cirúrgicos), comprovado conforme a cláusula 4.3; (c) BASE DE CÁLCULO é os HONORÁRIOS RECEBIDOS menos o CUSTO LABORATORIAL" + (div ? " e as taxas de meio de pagamento incidentes" : "") + "; (d) CUSTOS CLÍNICOS são os demais custos da CLÍNICA, listados na cláusula 4.4, que não são deduzidos.");
 
   /* ---------- 2 */
-  cl("CLÁUSULA 2. DO OBJETO");
-  it("2.1.", "O presente contrato tem por objeto a prestação autônoma de serviços odontológicos pelo PROFISSIONAL aos pacientes atendidos nas dependências da CLÍNICA, nas áreas e procedimentos descritos no Anexo I, respeitadas a habilitação profissional, a inscrição no Conselho Regional de Odontologia (CRO) e as normas legais, sanitárias e éticas aplicáveis, em especial as Leis nº 4.324/1964 e nº 5.081/1966, a Consolidação das Normas para Procedimentos nos Conselhos de Odontologia (Resolução CFO nº 63/2005 e alterações) e o Código de Ética Odontológica.");
-  it("2.2.", "O PROFISSIONAL somente realizará procedimentos para os quais esteja legal e tecnicamente habilitado e que constem do Anexo I. A inclusão de novo procedimento depende de aditivo escrito.");
-  it("2.3.", "Integram este contrato, para todos os efeitos: Anexo I (áreas, procedimentos e preços de tabela), Anexo II (laboratórios homologados e custos laboratoriais), Anexo III (exemplos de cálculo do repasse) e Anexo IV (documentos do PROFISSIONAL), além do REGIMENTO INTERNO e POP. Em caso de conflito sobre remuneração, prevalece este contrato.");
+  cl("CLÁUSULA 2. AUTONOMIA E NATUREZA DA RELAÇÃO");
+  it("2.1.", "O PROFISSIONAL decide com autonomia técnica o diagnóstico, o plano de tratamento e a técnica de seus atendimentos, e responde por essas decisões. A CLÍNICA não interfere na conduta clínica.");
+  it("2.2.", "O contrato é civil. Não há sociedade, vínculo empregatício, subordinação, controle de jornada ou exclusividade (art. 442-B da CLT). As normas de biossegurança, vigilância sanitária e uso das instalações devem ser cumpridas e, por si, não caracterizam subordinação.");
+  it("2.3.", "O PROFISSIONAL informa à CLÍNICA os dias e horários em que deseja atender. Agenda aceita deve ser cumprida; faltas e atrasos são avisados com 48 (quarenta e oito) horas de antecedência, salvo urgência justificada.");
+  it("2.4.", "O PROFISSIONAL pode atender em outros locais, mantidos o sigilo e as demais obrigações deste contrato.");
 
   /* ---------- 3 */
-  cl("CLÁUSULA 3. DA AUTONOMIA PROFISSIONAL E DA NATUREZA DA RELAÇÃO");
-  it("3.1.", "O PROFISSIONAL exerce suas atividades com autonomia técnica e científica e é responsável pelas decisões clínicas dos atendimentos que realiza. A CLÍNICA não interfere no diagnóstico, no plano de tratamento nem na técnica escolhida, respeitadas as normas sanitárias e éticas.");
-  it("3.2.", "O presente instrumento tem natureza civil e não constitui sociedade, vínculo empregatício, representação ou mandato entre as partes. Não há entre elas subordinação hierárquica, controle de jornada, habitualidade imposta ou dever de exclusividade, nos termos do art. 442-B da CLT.");
-  it("3.3.", "O PROFISSIONAL organiza a própria disponibilidade e informa à CLÍNICA, com antecedência razoável, os dias e horários em que pretende atender, compatibilizando-os com o funcionamento da estrutura. Ao aceitar uma agenda, compromete-se a cumpri-la, avisando faltas e atrasos com antecedência mínima de 48 (quarenta e oito) horas, salvo urgência justificada, para que a CLÍNICA possa reagendar o PACIENTE.");
-  it("3.4.", "As normas de biossegurança, vigilância sanitária, uso das instalações, proteção dos pacientes e conservação dos equipamentos devem ser observadas pelo PROFISSIONAL. A observância dessas normas, isoladamente, não caracteriza subordinação. O PROFISSIONAL não recebe ordens sobre a forma de execução técnica de seu trabalho.");
-  it("3.5.", "Não há exclusividade. O PROFISSIONAL pode atender em outros consultórios, clínicas ou estabelecimentos e exercer outras atividades lícitas, mantidos o sigilo, a proteção de dados e as demais obrigações deste contrato.");
+  cl("CLÁUSULA 3. ESTRUTURA E MATERIAIS");
+  it("3.1.", "A CLÍNICA fornece consultório equipado, recepção, agendamento, esterilização, prontuário eletrônico e os materiais de consumo do catálogo padrão. O PROFISSIONAL usa tudo de forma racional, comunica defeitos de imediato e responde por danos causados por uso doloso ou culposo.");
+  it("3.2.", "Material, marca ou componente fora do padrão da CLÍNICA depende de autorização prévia e escrita; sem ela, o custo adicional é do PROFISSIONAL.");
 
   /* ---------- 4 */
-  cl("CLÁUSULA 4. DA ESTRUTURA FORNECIDA PELA CLÍNICA");
-  it("4.1.", "A CLÍNICA disponibiliza ao PROFISSIONAL consultório equipado, recepção, agendamento, esterilização, prontuário eletrônico, materiais odontológicos de consumo do catálogo padrão da CLÍNICA e demais despesas administrativas necessárias ao funcionamento do estabelecimento, salvo ajuste escrito prévio referente a material ou procedimento específico.");
-  it("4.2.", "O PROFISSIONAL utilizará materiais, instrumentos e equipamentos de forma adequada, racional e compatível com as boas práticas odontológicas, evitando desperdícios e comunicando de imediato defeitos ou irregularidades.");
-  it("4.3.", "O PROFISSIONAL responde por danos comprovadamente causados por uso doloso ou culposamente inadequado de equipamentos ou materiais, observada a legislação aplicável.");
-  it("4.4.", "A solicitação de material, marca ou componente fora do padrão da CLÍNICA depende de autorização prévia e escrita. O custo adicional não autorizado será suportado pelo PROFISSIONAL.");
+  var custos = ["materiais de consumo, descartáveis, medicamentos e biossegurança","esterilização e instrumental","implantes, componentes protéticos de fábrica, biomateriais e membranas","exames de imagem e laboratoriais externos","aluguel, energia, equipe, sistemas e manutenção","marketing, captação e comissões comerciais"];
+  if (!div) custos.push("taxas de cartão, antecipação e plataformas de pagamento");
+  custos.push("tributos sobre a receita da CLÍNICA");
+  var custosTxt = custos.map(function(c,i){ return "(" + String.fromCharCode(97+i) + ") " + c; }).join("; ");
+  cl("CLÁUSULA 4. REMUNERAÇÃO E REPASSE");
+  it("4.1.", "Cabem ao PROFISSIONAL " + proprio + " da BASE DE CÁLCULO e à CLÍNICA " + clin + ", mais o valor do CUSTO LABORATORIAL que a CLÍNICA tenha adiantado ao laboratório. Os " + pcl + "% remuneram estrutura, materiais, recepção, captação de pacientes e despesas administrativas.");
+  it("4.2.", "Base de cálculo. A BASE DE CÁLCULO é calculada por procedimento, deduzindo-se dos HONORÁRIOS RECEBIDOS " + (div ? "somente o CUSTO LABORATORIAL e as taxas de cartão, antecipação e plataformas de pagamento incidentes" : "somente o CUSTO LABORATORIAL") + ". Em pagamento parcelado, a dedução é proporcional a cada valor recebido: base da parcela = valor recebido − (valor recebido ÷ honorário total × CUSTO LABORATORIAL)" + (div ? " − taxas da parcela" : "") + ". Exemplos no Anexo II.");
+  it("4.3.", "Laboratório. A CLÍNICA adianta o pagamento ao laboratório e o recupera pela dedução acima. O CUSTO LABORATORIAL só é deduzido com ordem de serviço do laboratório (paciente e procedimento identificados) e nota fiscal ou comprovante de pagamento, e o PROFISSIONAL pode pedir cópia em " + N("contest") + " dias úteis. O laboratório é escolhido de comum acordo; valor acima do orçamento previamente aprovado por escrito pela CLÍNICA é suportado pelo PROFISSIONAL e abatido de seu repasse. Se o paciente não pagar, a CLÍNICA não cobra o custo já adiantado do PROFISSIONAL, salvo se o cancelamento ou a inadimplência decorrer de ato dele.");
+  it("4.4.", "Custos clínicos. Não reduzem a BASE DE CÁLCULO, por serem da CLÍNICA: " + custosTxt + ".");
+  it("4.5.", "Só o que foi efetivamente recebido conta. Valores cancelados, não pagos, estornados ou em chargeback não geram repasse, e não se cobra repasse sobre valores projetados ou agendados. Valores de cartão contam quando disponibilizados à CLÍNICA. Estornos posteriores ao repasse, devidamente demonstrados, são compensados nos repasses seguintes; se não houver repasse futuro, o PROFISSIONAL devolve a diferença em 30 (trinta) dias.");
+  it("4.6.", "Refação de laboratório. Por falha do laboratório, a CLÍNICA cobra do laboratório. Por erro técnico do PROFISSIONAL comprovado (moldagem, preparo, registro de mordida, cor ou instrução ao laboratório), o custo da refação é dele e abatido do repasse. Por fatores do paciente ou biológicos, sem culpa de ninguém, a refação é CUSTO LABORATORIAL do mesmo procedimento. A causa é apurada em conjunto em até 5 (cinco) dias úteis.");
+  it("4.7.", "Relatório e pagamento. Até o " + O("diaRel") + " dia útil de cada mês, a CLÍNICA entrega relatório do mês anterior com os valores recebidos por paciente (iniciais ou nº de prontuário) e procedimento, o CUSTO LABORATORIAL deduzido, a BASE DE CÁLCULO e o repasse. O PROFISSIONAL pode contestar por escrito em " + N("contest") + " dias úteis; sem contestação, o relatório está aprovado. O repasse é pago até o " + O("diaPag") + " dia do mês seguinte, por transferência para conta do PROFISSIONAL (ou de sua pessoa jurídica), mediante nota fiscal ou documento fiscal equivalente entregue em até 2 dias úteis após o relatório; o atraso na nota adia o pagamento. A parte incontroversa é paga mesmo havendo contestação. Cada parte paga os tributos que lhe competem, e a CLÍNICA faz as retenções que a lei exigir.");
+  it("4.8.", "Preços e descontos. Os preços são os da tabela da CLÍNICA. Descontos, cortesias e mudança de prazo de pagamento dependem de autorização prévia e escrita da CLÍNICA e reduzem o repasse proporcionalmente; sem autorização, o desconto é suportado pelo PROFISSIONAL. Todo pagamento é feito exclusivamente à CLÍNICA: receber valor direto do paciente é falta grave.");
+  it("4.9.", "Convênios, planos e campanhas dependem de aditivo escrito. Qualquer mudança de percentual, base ou forma de repasse só vale por aditivo assinado, para procedimentos futuros.");
 
   /* ---------- 5 */
-  var custos = ["materiais de consumo, descartáveis, medicamentos e itens de biossegurança","esterilização e instrumental","implantes, componentes protéticos de fábrica, biomateriais, membranas e demais materiais cirúrgicos ou restauradores","exames de imagem e laboratoriais externos","energia, aluguel, condomínio, equipe de apoio, sistemas e manutenção","marketing e captação","comissões da equipe comercial"];
-  if (!div) custos.push("taxas de cartão, de antecipação e de plataformas de pagamento");
-  custos.push("tributos incidentes sobre a receita da CLÍNICA");
-  var custosTxt = custos.map(function(c,i){ return "(" + String.fromCharCode(97+i) + ") " + c; }).join("; ");
-  cl("CLÁUSULA 5. DA REMUNERAÇÃO E DO REPASSE");
-  it("5.1.", "Pelos procedimentos efetivamente realizados pelo PROFISSIONAL e efetivamente pagos pelos pacientes, caberá ao PROFISSIONAL " + proprio + " da BASE DE CÁLCULO, e à CLÍNICA " + clin + " da BASE DE CÁLCULO, acrescidos, no caso da CLÍNICA, dos valores correspondentes ao CUSTO LABORATORIAL que ela tenha pago ao laboratório.");
-  it("5.2.", "O percentual de " + pcl + "% destinado à CLÍNICA remunera, entre outros fatores, a estrutura física, o consultório, os equipamentos, os materiais odontológicos de consumo, a recepção, o agendamento, a captação de pacientes e as despesas administrativas.");
-  it("5.3.", "Base de cálculo. A BASE DE CÁLCULO de cada procedimento é igual aos HONORÁRIOS RECEBIDOS, deduzido exclusivamente o CUSTO LABORATORIAL daquele procedimento" + (div ? " e as taxas de cartão, de antecipação e de plataformas de pagamento incidentes sobre o valor recebido" : "") + ". Nenhum outro custo da CLÍNICA será deduzido antes da aplicação dos " + pct + "%. Quando o paciente pagar parcelado, o CUSTO LABORATORIAL é deduzido proporcionalmente a cada valor recebido, pela fórmula: BASE DE CÁLCULO da parcela = valor recebido − (valor recebido ÷ honorário total do procedimento × CUSTO LABORATORIAL)" + (div ? " − taxas incidentes sobre a parcela" : "") + ". O Anexo III traz exemplos numéricos.");
-  it("5.4.", "A CLÍNICA adianta o pagamento ao laboratório e o recupera pela dedução prevista na cláusula 5.3. Se o procedimento deixar de ser pago pelo paciente, o CUSTO LABORATORIAL já pago pela CLÍNICA não será cobrado do PROFISSIONAL, salvo se o inadimplemento ou o cancelamento decorrer de ato imputável ao PROFISSIONAL.");
-  it("5.5.", "Comprovação do custo laboratorial. O CUSTO LABORATORIAL só poderá ser deduzido se estiver documentado por ordem de serviço do laboratório identificando o paciente e o procedimento, acompanhada de nota fiscal, fatura ou comprovante de pagamento. O PROFISSIONAL pode solicitar cópia da documentação de qualquer dedução no prazo de " + N("contest") + " dias úteis após receber o relatório mensal.");
-  it("5.6.", "Escolha do laboratório e limite. O trabalho laboratorial será encaminhado a LABORATÓRIO HOMOLOGADO (Anexo II). Para usar laboratório não homologado, ou serviço acima da tabela do Anexo II, o PROFISSIONAL depende de orçamento aprovado por escrito pela CLÍNICA antes do início do trabalho. O valor que exceder a tabela, sem essa aprovação, será suportado integralmente pelo PROFISSIONAL e abatido de seu repasse.");
-  it("5.7.", "Custos clínicos que NÃO são deduzidos. Não reduzem a BASE DE CÁLCULO, por serem custos da CLÍNICA: " + custosTxt + ".");
-  it("5.8.", "Pagamento efetivo. Não são considerados recebidos, para o repasse, valores cancelados, não pagos, estornados ou objeto de chargeback. Valores de cartão contam na data em que são efetivamente disponibilizados à CLÍNICA, e a antecipação de recebíveis feita por iniciativa da CLÍNICA não altera a base nem o prazo do repasse. É vedada qualquer cobrança com base em valores projetados, agendamentos ou lançamentos contábeis que não representem valor efetivamente recebido.");
-  it("5.9.", "Estornos posteriores. Estornos, devoluções e chargebacks ocorridos depois do repasse, relativos a procedimentos do PROFISSIONAL e devidamente demonstrados, serão compensados nos repasses seguintes. Se não houver repasse futuro suficiente (por exemplo, após o fim do contrato), o PROFISSIONAL devolve a diferença em até 30 (trinta) dias da comunicação com a demonstração.");
-  it("5.10.", "Relatório e prazo. Até o " + O("diaRel") + " dia útil de cada mês, a CLÍNICA entrega ao PROFISSIONAL relatório com os valores recebidos no mês anterior, por paciente (identificado por iniciais ou número de prontuário) e procedimento, o CUSTO LABORATORIAL deduzido, a BASE DE CÁLCULO e o repasse devido. O PROFISSIONAL pode contestar por escrito em até " + N("contest") + " dias úteis; sem contestação, o relatório é considerado aprovado. O repasse é pago até o " + O("diaPag") + " dia do mês subsequente ao fechamento, por transferência bancária em conta de titularidade do PROFISSIONAL (ou de sua pessoa jurídica). Valores contestados são pagos assim que esclarecidos, sem prejuízo do pagamento da parte incontroversa.");
-  it("5.11.", "Documento fiscal e tributos. O pagamento depende da emissão, pelo PROFISSIONAL, de nota fiscal (ou documento fiscal equivalente) do valor do repasse, entregue até o 2º dia útil após o recebimento do relatório; o atraso na entrega adia o pagamento pelo mesmo número de dias. Cada parte responde pelos tributos e encargos que lhe competirem. A CLÍNICA fará as retenções que a lei exigir, discriminadas no relatório.");
-  it("5.12.", "Descontos e cortesias. Descontos, cortesias e alterações de prazo de pagamento exigem autorização prévia e escrita da CLÍNICA e, quando autorizados, reduzem os HONORÁRIOS RECEBIDOS e, por consequência, o repasse proporcionalmente. Descontos concedidos pelo PROFISSIONAL sem autorização serão suportados por ele.");
-  it("5.13.", "Cobrança exclusiva pela CLÍNICA. Todos os pagamentos dos pacientes serão feitos exclusivamente à CLÍNICA. É vedado ao PROFISSIONAL receber valores diretamente do paciente, por qualquer meio, por procedimento realizado nas dependências da CLÍNICA, sob pena de rescisão imediata (cláusula 17.3).");
-  it("5.14.", "Refação e retrabalho laboratorial. Quando um trabalho de laboratório precisar ser refeito: (a) por falha do laboratório, a CLÍNICA o cobra do laboratório e nada é deduzido nem repassado a mais; (b) por erro técnico do PROFISSIONAL (moldagem, preparo, registro de mordida, escolha de cor ou instrução ao laboratório) comprovado, o custo da refação é suportado pelo PROFISSIONAL e abatido de seu repasse; (c) por fatores do paciente ou biológicos, sem culpa de qualquer das partes, o custo da refação é tratado como CUSTO LABORATORIAL adicional do mesmo procedimento. A causa é apurada em conjunto, em até 5 (cinco) dias úteis, com registro em prontuário e fotos quando cabível.");
-  it("5.15.", "Convênios e atendimentos especiais. Atendimentos por convênios, planos, parcerias ou campanhas dependem de aditivo escrito que defina o percentual e a base de cálculo.");
-  it("5.16.", "Alterações. Qualquer mudança nos percentuais, na base de cálculo ou na forma de repasse deve ser feita por aditivo escrito e assinado, com efeito para os procedimentos futuros.");
+  cl("CLÁUSULA 5. RESPONSABILIDADE");
+  it("5.1.", "O PROFISSIONAL responde pelos atos odontológicos que pessoalmente praticar (diagnóstico, planejamento, execução, prescrição, acompanhamento e registro) e pelos de auxiliares que contratar. A responsabilidade técnica do estabelecimento no CRO-DF é do responsável técnico indicado no preâmbulo.");
+  it("5.2.", "Perante o paciente, a CLÍNICA responde na forma da lei, inclusive do Código de Defesa do Consumidor. Entre as partes, a responsabilidade é proporcional à culpa apurada: quem der causa ressarce a outra das condenações e despesas efetivamente suportadas, inclusive de defesa. A parte demandada avisa a outra em 5 (cinco) dias úteis da citação ou notificação.");
+  it("5.3.", "O PROFISSIONAL mantém seguro de responsabilidade civil profissional com cobertura mínima de " + V("seguroProf","valor mínimo da cobertura do seguro") + ", com apólice entregue à CLÍNICA." + (String(d.seguroClin).trim() ? " A CLÍNICA mantém apólice do estabelecimento com cobertura de " + String(d.seguroClin).trim() + "." : ""));
 
-  /* ---------- 6 e 7 */
-  cl("CLÁUSULA 6. DOS PREÇOS E DOS ORÇAMENTOS");
-  it("6.1.", "Os preços de tabela da CLÍNICA constam do Anexo I e podem ser atualizados pela CLÍNICA mediante comunicação escrita de 15 (quinze) dias, valendo apenas para orçamentos novos. A CLÍNICA emite o orçamento a partir do Plano de Tratamento indicado pelo PROFISSIONAL.");
-  it("6.2.", "Não é permitido ao PROFISSIONAL divulgar ou negociar preço, desconto ou parcelamento fora das condições autorizadas, nem fazer promessa de resultado.");
-  cl("CLÁUSULA 7. DOS CUSTOS EXTRAORDINÁRIOS");
-  it("7.1.", "Quando houver material especial ou de custo elevado fora do padrão (por exemplo, biomaterial premium, implante de marca específica, alinhadores ou exames externos), a CLÍNICA e o PROFISSIONAL registrarão por escrito, antes do início do tratamento, quem assume o custo adicional. Sem esse registro, aplicam-se a cláusula 4.4 e a cláusula 5.7.");
+  /* ---------- 6 */
+  cl("CLÁUSULA 6. PRONTUÁRIO, CONSENTIMENTO E RETORNOS");
+  it("6.1.", "Todo atendimento é registrado no prontuário eletrônico da CLÍNICA em até 24 (vinte e quatro) horas, de forma completa e clara. Antes de procedimento invasivo, estético, cirúrgico ou protético, o PROFISSIONAL obtém o consentimento informado do paciente (riscos, alternativas e custos). O prontuário pertence ao paciente e fica sob guarda da CLÍNICA (Lei nº 13.787/2018); o PROFISSIONAL não o retém nem apaga registros.");
+  it("6.2.", "O PROFISSIONAL dá o acompanhamento clinicamente necessário e conduz intercorrências conforme as boas práticas. Retrabalho decorrente exclusivamente de conduta técnica dele é feito sem novo repasse pelo mesmo procedimento; fatores biológicos, condições preexistentes ou falta de colaboração do paciente não são, por si, falha profissional.");
+
+  /* ---------- 7 */
+  cl("CLÁUSULA 7. SIGILO, DADOS E PUBLICIDADE");
+  it("7.1.", "O PROFISSIONAL mantém o sigilo profissional e a confidencialidade das informações da CLÍNICA (tabelas, margens, fornecedores, protocolos comerciais, campanhas e dados de gestão) durante o contrato e por " + N("sigilo") + " anos depois.");
+  it("7.2.", "Dados de pacientes são tratados só para a assistência odontológica e demais hipóteses legais (LGPD, Lei nº 13.709/2018). É vedado copiar, compartilhar ou divulgar prontuários, fotos e dados sem autorização. Incidentes de segurança são comunicados à CLÍNICA em 24 (vinte e quatro) horas.");
+  it("7.3.", "A publicidade segue as normas do CFO e as regras de comunicação da CLÍNICA, sem divulgar preço, desconto, promoção ou promessa de resultado. Imagem ou caso de paciente só com autorização escrita específica. O nome e a marca da CLÍNICA só são usados pelo PROFISSIONAL com autorização prévia.");
+  it("7.4.", "A violação desta cláusula é falta grave e gera multa de " + V("multa","valor da multa") + ", sem prejuízo de indenização do que exceder e das sanções civis, éticas e criminais.");
 
   /* ---------- 8 */
-  cl("CLÁUSULA 8. DA RESPONSABILIDADE TÉCNICA E CIVIL");
-  it("8.1.", "O PROFISSIONAL assume a responsabilidade técnica pelos atos odontológicos que pessoalmente praticar: avaliação, diagnóstico, planejamento, indicação, execução, prescrição, acompanhamento e registro em prontuário. A responsabilidade técnica do estabelecimento perante o CRO-DF é do responsável técnico indicado no preâmbulo.");
-  it("8.2.", "O PROFISSIONAL atuará em conformidade com a legislação, as normas sanitárias, o Código de Ética Odontológica e as resoluções dos Conselhos Federal e Regional de Odontologia, e responderá por conduta dolosa ou culposa que lhe seja legalmente imputável.");
-  it("8.3.", "Nada neste contrato exclui a responsabilidade da CLÍNICA perante o PACIENTE quando prevista em lei, inclusive no Código de Defesa do Consumidor. Entre as partes, a responsabilidade é proporcional à culpa apurada de cada uma.");
-  it("8.4.", "Se a CLÍNICA for demandada administrativa ou judicialmente por fato imputável ao PROFISSIONAL, este a ressarcirá das condenações e despesas efetivamente suportadas, inclusive de defesa, na proporção de sua responsabilidade efetivamente apurada. Se o PROFISSIONAL for demandado por fato imputável à CLÍNICA (estrutura, equipamentos, esterilização sob responsabilidade da CLÍNICA, falha administrativa), aplica-se a mesma regra em favor do PROFISSIONAL. A parte demandada comunicará a outra em até 5 (cinco) dias úteis da citação ou notificação, para que possam coordenar a defesa.");
-  it("8.5.", "Seguro. O PROFISSIONAL manterá, durante a vigência, seguro de responsabilidade civil profissional com cobertura mínima de " + V("seguroProf","valor mínimo da cobertura do seguro") + ", entregando cópia da apólice vigente à CLÍNICA e comprovante de renovação." + (String(d.seguroClin).trim() ? " A CLÍNICA mantém apólice de responsabilidade civil do estabelecimento com cobertura de " + String(d.seguroClin).trim() + "." : ""));
-  it("8.6.", "O PROFISSIONAL responde pelos atos de auxiliares e prepostos que contratar, se houver, e deve informar previamente à CLÍNICA.");
+  cl("CLÁUSULA 8. PACIENTES E CONTINUIDADE DOS TRATAMENTOS");
+  it("8.1.", "O paciente é livre para escolher seu profissional; nenhuma das partes é dona de pacientes. Durante o contrato e por " + N("alicia") + " meses depois, o PROFISSIONAL não usa listas, contatos, agendas ou prontuários obtidos na CLÍNICA para captar ativamente pacientes dela nem alicia sua equipe. Isso não impede o paciente de, por iniciativa própria, continuar com o PROFISSIONAL.");
+  it("8.2.", "Ao fim do contrato, as partes garantem a continuidade dos tratamentos em andamento, sem abandono do paciente. O repasse incide só sobre procedimentos que o PROFISSIONAL executou; o saldo de tratamento pago e não concluído fica reservado a quem executar o restante. Repasses de procedimentos feitos antes do fim e recebidos depois continuam devidos.");
 
-  /* ---------- 9 a 11 */
-  cl("CLÁUSULA 9. DA REGULARIDADE PROFISSIONAL");
-  it("9.1.", "O PROFISSIONAL declara possuir inscrição regular no CRO e todas as licenças e registros necessários ao exercício da Odontologia, e entrega à CLÍNICA os documentos do Anexo IV, atualizando-os quando vencerem.");
-  it("9.2.", "Qualquer suspensão, impedimento, restrição, processo ético ou irregularidade que interfira no exercício profissional será comunicado à CLÍNICA em até 48 (quarenta e oito) horas. O PROFISSIONAL informa também, no mesmo prazo, mudança de endereço, de dados bancários ou da estrutura de sua pessoa jurídica, se houver.");
-  cl("CLÁUSULA 10. DO PRONTUÁRIO, DO CONSENTIMENTO E DO PLANO DE TRATAMENTO");
-  it("10.1.", "Todo atendimento será registrado no prontuário eletrônico da CLÍNICA, de forma completa, clara e tempestiva, em até 24 (vinte e quatro) horas, com anamnese, diagnóstico, plano de tratamento, procedimentos, evolução, prescrições, intercorrências, exames e consentimentos.");
-  it("10.2.", "Antes de qualquer procedimento invasivo, estético, cirúrgico, protético ou de risco, o PROFISSIONAL obtém o consentimento informado do PACIENTE, com riscos, benefícios, alternativas, custos e a necessidade de colaboração, em termo escrito ou registro eletrônico adotado pela CLÍNICA.");
-  it("10.3.", "A guarda, o acesso e o tratamento dos prontuários observam a legislação (incluindo a Lei nº 13.787/2018), as normas profissionais e os direitos do paciente. O prontuário pertence ao paciente e fica sob guarda da CLÍNICA; o PROFISSIONAL não retém, copia fora dos fluxos autorizados nem exclui registros.");
-  cl("CLÁUSULA 11. DOS RETORNOS, DAS INTERCORRÊNCIAS E DA GARANTIA");
-  it("11.1.", "O PROFISSIONAL prestará o acompanhamento clinicamente necessário aos procedimentos que realizou, conduzindo intercorrências conforme as boas práticas e a urgência clínica, e colaborará na solução de reclamações relacionadas aos seus atendimentos.");
-  it("11.2.", "Havendo necessidade de repetir ou corrigir um procedimento, a causa é analisada considerando aspectos clínicos, técnicos e a colaboração do paciente. Não são automaticamente falha profissional eventos decorrentes de fatores biológicos, condições preexistentes, ausência de colaboração do paciente ou descumprimento de orientações.");
-  it("11.3.", "Quando ficar comprovado que o retrabalho decorreu exclusivamente de conduta técnica imputável ao PROFISSIONAL, ele o realiza sem novo repasse pelo mesmo procedimento, respeitados os direitos do paciente. O custo laboratorial segue a cláusula 5.14.");
+  /* ---------- 9 */
+  cl("CLÁUSULA 9. REGULARIDADE PROFISSIONAL E DOCUMENTOS");
+  it("9.1.", "O PROFISSIONAL mantém inscrição regular no CRO e comunica à CLÍNICA, em até 48 (quarenta e oito) horas, suspensão, restrição, processo ético ou mudança de dados bancários ou da sua pessoa jurídica.");
+  it("9.2.", "Na assinatura, entrega: carteira e certidão de regularidade do CRO-DF, CPF e identidade, comprovante de endereço, apólice do seguro, comprovante de vacinação exigido pela vigilância sanitária, certificados das áreas que exijam formação (implantes, harmonização), dados bancários e, se for pessoa jurídica, contrato social e CNPJ. Recebe o REGIMENTO INTERNO e o POP da CLÍNICA, que devem ser seguidos.");
 
-  /* ---------- 12 a 16 */
-  cl("CLÁUSULA 12. DO SIGILO, DA CONFIDENCIALIDADE E DA PROTEÇÃO DE DADOS");
-  it("12.1.", "O PROFISSIONAL preserva integralmente o sigilo profissional e a confidencialidade das informações dos pacientes e das informações confidenciais da CLÍNICA: tabelas, preços, margens, fornecedores, laboratórios, protocolos comerciais, scripts, campanhas, métodos e dados de gestão a que tiver acesso, durante a vigência e por " + N("sigilo") + " anos após o fim do contrato.");
-  it("12.2.", "Os dados pessoais e dados sensíveis de saúde serão tratados exclusivamente para finalidades legítimas de assistência odontológica e demais hipóteses legais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). É vedada a utilização, cópia, compartilhamento ou divulgação não autorizada de prontuários, fotografias, documentos ou dados de pacientes. Incidentes de segurança serão comunicados à CLÍNICA em até 24 (vinte e quatro) horas.");
-  it("12.3.", "A violação desta cláusula caracteriza falta grave e sujeita a parte infratora ao pagamento de multa de " + V("multa","valor da multa") + ", sem prejuízo da indenização por perdas e danos que exceder a multa e das sanções civis, éticas e criminais cabíveis.");
-  cl("CLÁUSULA 13. DA PUBLICIDADE, DAS IMAGENS E DAS REDES SOCIAIS");
-  it("13.1.", "Toda publicidade relacionada aos serviços odontológicos respeitará as normas do CFO (Código de Ética Odontológica e resoluções sobre publicidade) e as regras de comunicação da CLÍNICA. Não será divulgado preço, desconto, promoção de serviço ou promessa de resultado.");
-  it("13.2.", "Fotos, vídeos, casos clínicos e informações que identifiquem pacientes só poderão ser usados com autorização escrita específica do paciente, na forma ética e legal, e conforme as regras da CLÍNICA.");
-  it("13.3.", "O uso do nome, da marca e da identidade visual da CLÍNICA em perfis ou materiais do PROFISSIONAL depende de autorização prévia. Conteúdos produzidos com os recursos da CLÍNICA, com ou sem a imagem do PROFISSIONAL, podem ser usados pela CLÍNICA durante a vigência e, após o contrato, apenas em materiais já publicados, salvo pedido escrito do PROFISSIONAL para retirada de sua imagem em até 30 dias.");
-  cl("CLÁUSULA 14. DO RELACIONAMENTO COM OS PACIENTES E DA NÃO CAPTAÇÃO INDEVIDA");
-  it("14.1.", "As partes preservam a liberdade de escolha do paciente e as normas éticas da relação profissional-paciente. Nenhuma cláusula atribui a propriedade de pacientes a qualquer das partes.");
-  it("14.2.", "Durante a vigência e por " + N("alicia") + " meses após o término, o PROFISSIONAL não utilizará listas, dados de contato, agendas, prontuários ou informações obtidos em razão de sua atuação na CLÍNICA para captar ativamente pacientes da CLÍNICA ou desviar seu tratamento, nem aliciará colaboradores e outros profissionais da CLÍNICA. Esta cláusula não impede que o paciente, por iniciativa própria, escolha continuar o tratamento com o PROFISSIONAL.");
-  it("14.3.", "O PROFISSIONAL não faz concorrência desleal à CLÍNICA nem utiliza informações obtidas em razão da parceria para finalidades incompatíveis com aquelas que justificaram seu acesso.");
-  cl("CLÁUSULA 15. DA CONTINUIDADE DOS TRATAMENTOS");
-  it("15.1.", "No encerramento da parceria, as partes adotarão as providências necessárias para assegurar a continuidade dos tratamentos em andamento, evitando abandono ou prejuízo assistencial, com respeito à autonomia e à liberdade de escolha do paciente.");
-  it("15.2.", "O repasse do PROFISSIONAL incide apenas sobre procedimentos que ele efetivamente executou. Tratamentos pagos antecipadamente e ainda não concluídos terão o saldo reservado ao profissional que executar o restante, sem repasse ao PROFISSIONAL pelas etapas que não realizou.");
-  it("15.3.", "Os repasses de procedimentos executados antes do término e recebidos depois dele continuam devidos, nos termos deste contrato, desde que cumpridas as obrigações de documentação e de devolução previstas nas cláusulas 5.9 e 17.5.");
-  cl("CLÁUSULA 16. DAS OBRIGAÇÕES COMUNS");
-  it("16.1.", "As partes observarão as normas e princípios da Odontologia e usarão técnicas, materiais e equipamentos adequados ao tratamento contratado, respeitando a privacidade, o sigilo, a saúde e a dignidade do paciente.");
-  it("16.2.", "Cada parte manterá a outra indene de reclamações de terceiros decorrentes do uso indevido de marcas, patentes, segredos comerciais, logomarcas e demais direitos de propriedade intelectual a que não esteja autorizada a usar.");
-  it("16.3.", "As partes agirão com clareza, ética e boa-fé, e comunicarão uma à outra, de imediato, qualquer anormalidade ou dificuldade relevante na execução dos serviços.");
+  /* ---------- 10 */
+  cl("CLÁUSULA 10. VIGÊNCIA E RESCISÃO");
+  it("10.1.", "O contrato vigora por prazo indeterminado, desde " + V("inicio","data de início") + ".");
+  it("10.2.", "Qualquer parte pode encerrá-lo sem justificativa, com aviso escrito de " + N("aviso") + " dias (" + N("avisoExp") + " dias nos primeiros " + N("exp") + " dias de vigência). No aviso, o PROFISSIONAL cumpre a agenda marcada ou colabora na transferência dos pacientes.");
+  it("10.3.", "Pode haver rescisão imediata por falta grave: perda ou suspensão da habilitação; violação grave de sigilo ou de dados; fraude, apropriação de valores ou recebimento direto de paciente; descumprimento grave de normas sanitárias, de biossegurança ou éticas; ato que ponha em risco o paciente; procedimento sem habilitação ou sem consentimento; captação indevida de pacientes; ato que atinja gravemente a imagem da CLÍNICA; ou descumprimento reiterado após notificação, com 5 (cinco) dias úteis para corrigir quando possível. O PROFISSIONAL pode rescindir imediatamente se a CLÍNICA atrasar repasse incontroverso por mais de 30 (trinta) dias após notificação ou descumprir gravemente o contrato.");
+  it("10.4.", "No fim, as partes fazem o acerto final em até 30 (trinta) dias: o PROFISSIONAL devolve chaves, acessos e materiais, e a CLÍNICA entrega relatório final. A rescisão não afasta valores devidos por serviços anteriores nem o sigilo.");
+  it("10.5.", "Morte, incapacidade ou fim do exercício profissional encerra o contrato, com acerto aos sucessores. Caso fortuito ou força maior suspende as obrigações afetadas, sem penalidade.");
 
-  /* ---------- 17 a 19 */
-  cl("CLÁUSULA 17. DA VIGÊNCIA E DA RESCISÃO");
-  it("17.1.", "Este contrato vigora por prazo indeterminado, a partir de " + V("inicio","data de início") + ".");
-  it("17.2.", "Qualquer das partes pode encerrá-lo, sem necessidade de justificativa, mediante comunicação escrita com antecedência mínima de " + N("aviso") + " dias. Nos primeiros " + N("exp") + " dias de vigência, o aviso é de " + N("avisoExp") + " dias. Durante o aviso, o PROFISSIONAL cumpre a agenda já marcada ou colabora para a transferência dos pacientes.");
-  it("17.3.", "O contrato pode ser rescindido imediatamente, por escrito, diante de falta grave, incluindo: (a) perda ou suspensão da habilitação profissional; (b) violação grave de sigilo profissional ou de proteção de dados; (c) fraude, apropriação indevida de valores ou recebimento direto de pagamento de paciente; (d) descumprimento grave das normas sanitárias, de biossegurança ou éticas; (e) ato que coloque em risco a segurança dos pacientes; (f) uso deliberadamente inadequado das instalações ou equipamentos; (g) realização de procedimento para o qual não esteja habilitado ou sem o consentimento informado; (h) captação indevida de pacientes em desacordo com a cláusula 14; (i) ato que atinja gravemente a imagem da CLÍNICA; (j) descumprimento reiterado de obrigações deste contrato após notificação, com prazo de 5 (cinco) dias úteis para correção, quando for possível corrigir.");
-  it("17.4.", "O PROFISSIONAL também pode rescindir imediatamente se a CLÍNICA atrasar o repasse incontroverso por mais de 30 (trinta) dias após notificação, exigir atividade fora do previsto neste contrato ou descumprir gravemente suas obrigações.");
-  it("17.5.", "No encerramento, as partes fazem o acerto final em até 30 (trinta) dias. O PROFISSIONAL devolve chaves, acessos, crachás e materiais da CLÍNICA, e a CLÍNICA entrega relatório final de valores. A rescisão não prejudica a apuração e o pagamento dos valores devidos por serviços anteriores nem as obrigações de sigilo.");
-  it("17.6.", "A morte, a incapacidade ou a cessação do exercício profissional do PROFISSIONAL encerra o contrato, com acerto dos valores devidos aos seus sucessores.");
-  it("17.7.", "Caso fortuito ou força maior que impeça a prestação dos serviços suspende as obrigações afetadas pelo período do impedimento, sem penalidade, com comunicação imediata à outra parte.");
-  cl("CLÁUSULA 18. DAS DISPOSIÇÕES GERAIS");
-  it("18.1.", "As comunicações entre as partes serão feitas por escrito, por e-mail ou por aplicativo de mensagem nos contatos informados no preâmbulo, considerando-se recebidas na data do envio, salvo notificação formal exigida neste contrato, que pode ser feita por carta com aviso de recebimento ou por meio eletrônico com confirmação.");
-  it("18.2.", "A tolerância de uma parte com o descumprimento de qualquer obrigação não é novação nem renúncia, e não impede a exigência posterior.");
-  it("18.3.", "É vedada a cessão ou transferência dos direitos e obrigações deste contrato, sem anuência escrita da outra parte.");
-  it("18.4.", "Se alguma cláusula for considerada inválida ou inexequível, as demais permanecem válidas, na medida permitida pela legislação.");
-  it("18.5.", "Este contrato representa o acordo integral entre as partes sobre a parceria e substitui acordos anteriores sobre o mesmo tema. As partes declaram ter lido e compreendido todas as condições, firmando-o de livre vontade, e admitem a assinatura eletrônica nos termos da Lei nº 14.063/2020 e da MP nº 2.200-2/2001.");
-  cl("CLÁUSULA 19. DO FORO E DA SOLUÇÃO DE CONFLITOS");
-  it("19.1.", "As partes tentarão resolver controvérsias, antes de qualquer medida judicial, por conversa direta e, se necessário, por mediação, no prazo de 30 (trinta) dias da notificação, ressalvadas as medidas urgentes.");
-  it("19.2.", "Fica eleito o foro da Comarca de Brasília/DF para dirimir controvérsias deste contrato, ressalvadas as hipóteses em que a legislação determine competência diversa.");
+  /* ---------- 11 */
+  cl("CLÁUSULA 11. DISPOSIÇÕES GERAIS E FORO");
+  it("11.1.", "As comunicações são escritas, por e-mail ou aplicativo de mensagem nos contatos do preâmbulo; notificações formais podem ser por carta com aviso de recebimento. Admite-se assinatura eletrônica (Lei nº 14.063/2020 e MP nº 2.200-2/2001).");
+  it("11.2.", "Tolerância com descumprimento não é renúncia. É vedada a cessão deste contrato sem anuência escrita. Cláusula inválida não afeta as demais. Este contrato é o acordo integral entre as partes e prevalece sobre o Regimento Interno em matéria de remuneração.");
+  it("11.3.", "As partes tentam resolver controvérsias por conversa direta e mediação em 30 (trinta) dias, ressalvadas medidas urgentes. Fica eleito o foro de Brasília/DF.");
 
   /* ---------- assinaturas */
-  p("E, por estarem de acordo, as partes assinam este instrumento, em duas vias de igual teor, na presença de duas testemunhas.");
   p("Brasília/DF, " + V("assin","data da assinatura") + ".", {a:"l"});
   tb([["CLÍNICA","PROFISSIONAL"],
       ["\n\n______________________________________\n" + V("razao","razão social") + "\nRepresentante: " + V("repNome","representante") + "\nCNPJ nº " + V("cnpj","CNPJ"), "\n\n______________________________________\n" + V("pNome","nome do profissional") + "\nCPF nº " + V("pCpf","CPF do profissional") + "\nCRO-DF nº " + V("pCro","CRO-DF")]], [8,8], {sig:true});
@@ -630,69 +574,34 @@ function build(d0){
 
   /* ---------- Anexo I */
   B.push({t:"pb"});
-  title("ANEXO I. ÁREAS, PROCEDIMENTOS E PREÇOS DE TABELA");
-  p("O PROFISSIONAL está autorizado a realizar os procedimentos marcados abaixo, conforme sua habilitação. Os preços de tabela vigentes da CLÍNICA devem ser anexados ou referenciados pela versão e data da tabela.");
+  title("ANEXO I. PROCEDIMENTOS AUTORIZADOS");
+  p("O PROFISSIONAL está autorizado aos procedimentos marcados, conforme sua habilitação. Versão e data da tabela de preços da CLÍNICA: " + V("tabVersao","versão e data da tabela") + ".");
   var rowsA = [["Área","Procedimentos autorizados","Observações"]];
   AREAS.forEach(function(a, i){
     rowsA.push([a[0], a[1].map(function(x, j){ return ((d.chk||{})[i + "." + j] ? "☒ " : "☐ ") + x; }).join("   "), a[2]]);
   });
   tb(rowsA, [3.6, 9.4, 3.0]);
-  p("Versão e data da tabela de preços da CLÍNICA: " + V("tabVersao","versão e data da tabela") + ".", {i:true});
 
   /* ---------- Anexo II */
-  title("ANEXO II. LABORATÓRIOS HOMOLOGADOS E CUSTOS LABORATORIAIS");
-  p("A CLÍNICA mantém a lista de laboratórios e a tabela de custos, que será entregue ao PROFISSIONAL na assinatura e atualizada por comunicação escrita. Itens que contam como CUSTO LABORATORIAL (deduzido da BASE DE CÁLCULO) e itens que são CUSTOS CLÍNICOS (não deduzidos):");
-  var clinicosAnexo = ["Materiais de consumo e descartáveis","Implantes, mini-pilares, transfers e análogos","Biomateriais, membranas, enxertos","Anestésicos, medicamentos, biossegurança","Exames de imagem externos"];
-  if (!div) clinicosAnexo.push("Taxas de cartão e antecipação");
-  clinicosAnexo.push("Equipe, aluguel, sistemas, marketing, tributos da CLÍNICA");
-  var deduz = ["Coroas (metalocerâmica, e.max, zircônia) e coroas sobre implante","Facetas e lentes de contato","Protocolo acrílico e protocolo em zircônia (laboratório)","Onlays, inlays e núcleos fundidos","Placas miorrelaxantes e contenções","Guia cirúrgico","Modelos e escaneamentos feitos por laboratório"];
-  if (div) deduz.push("Taxas de cartão, antecipação e plataformas de pagamento (" + String(d.taxaPct).replace(".", ",") + "% sobre o valor recebido)");
-  tb([["Conta como CUSTO LABORATORIAL (deduz)","É CUSTO CLÍNICO (não deduz)"], [deduz.join("\n"), clinicosAnexo.join("\n")]], [8,8], {sm:true});
-  var rowsL = [["Laboratório homologado","Contato","Serviços e tabela vigente (R$)","Data da tabela"]];
-  (d.labs||[]).forEach(function(l){ rowsL.push([l.nome || "⟦nome do laboratório⟧", l.contato || "⟦telefone / e-mail⟧", l.itens || "⟦itens e valores⟧", l.data || "⟦data⟧"]); });
-  tb(rowsL, [4.2, 3.6, 5.6, 2.6]);
-
-  /* ---------- Anexo III */
-  B.push({t:"pb"});
-  title("ANEXO III. EXEMPLOS DE CÁLCULO DO REPASSE");
-  p("Os valores abaixo são ilustrativos e servem apenas para mostrar o cálculo. Não são preços da CLÍNICA. Percentual do profissional usado nos exemplos: " + pct + "%" + (div ? "; taxa de meio de pagamento considerada: " + String(d.taxaPct).replace(".", ",") + "%" : "") + ".", {i:true});
+  title("ANEXO II. EXEMPLOS DE CÁLCULO DO REPASSE");
+  p("Valores ilustrativos, não são preços da CLÍNICA. Percentual do profissional: " + pct + "%" + (div ? "; taxa de meio de pagamento: " + String(d.taxaPct).replace(".", ",") + "%" : "") + ".", {i:true});
   var H = 3000, Lc = 400;
   function row1(rec, lab){ var tax = div ? r2(rec * tx) : 0; var base = r2(rec - lab - tax); var prof = r2(base * P); return {rec:rec, lab:lab, tax:tax, base:base, prof:prof, cli:r2(base - prof)}; }
   var e1 = row1(H, Lc);
-  p("Exemplo 1: pagamento à vista, com laboratório.", {b:true});
-  var r1 = [["Item","Valor"],["Honorários recebidos do paciente (coroa)",brl(e1.rec)],["Custo laboratorial (pago pela CLÍNICA ao laboratório)",brl(e1.lab)]];
+  p("Exemplo 1: pagamento à vista, coroa com laboratório.", {b:true});
+  var r1 = [["Item","Valor"],["Recebido do paciente",brl(e1.rec)],["Custo laboratorial (adiantado pela CLÍNICA)",brl(e1.lab)]];
   if (div) r1.push(["Taxa de meio de pagamento (" + String(d.taxaPct).replace(".", ",") + "%)", brl(e1.tax)]);
-  r1.push(["Base de cálculo (" + brl(e1.rec) + " − " + brl(e1.lab) + (div ? " − " + brl(e1.tax) : "") + ")", brl(e1.base)]);
-  r1.push(["Repasse ao PROFISSIONAL: " + pct + "% × " + brl(e1.base), brl(e1.prof)]);
-  r1.push(["Parte da CLÍNICA: " + pcl + "% × " + brl(e1.base) + " (a CLÍNICA já pagou o laboratório e o recupera da base)", brl(e1.cli)]);
-  r1.push(["Conferência: repasse + parte da CLÍNICA + laboratório" + (div ? " + taxa" : ""), brl(r2(e1.prof + e1.cli + e1.lab + e1.tax))]);
+  r1.push(["Base de cálculo", brl(e1.base)]);
+  r1.push(["Repasse ao PROFISSIONAL (" + pct + "% da base)", brl(e1.prof)]);
+  r1.push(["Parte da CLÍNICA (" + pcl + "% da base), além do laboratório que já pagou", brl(e1.cli)]);
   tb(r1, [11,5]);
-  p("Exemplo 2: pagamento parcelado (3 parcelas de " + brl(1000) + "), mesmo procedimento.", {b:true});
-  var labs3 = [r2(Lc/3), r2(Lc/3), r2(Lc - 2*r2(Lc/3))], r2rows = [["Parcela recebida","Dedução proporcional do laboratório" + (div ? " e da taxa" : ""),"Base de cálculo","Repasse (" + pct + "%)"]], tl = 0, tbase = 0, tprof = 0;
-  labs3.forEach(function(l, i){ var x = row1(1000, l); tl += l + x.tax; tbase += x.base; tprof += x.prof; r2rows.push([brl(1000), "1.000 ÷ 3.000 × 400 = " + brl(l) + (div ? " + taxa " + brl(x.tax) : ""), brl(x.base), brl(x.prof)]); });
+  p("Exemplo 2: o mesmo procedimento pago em 3 parcelas de " + brl(1000) + ".", {b:true});
+  var labs3 = [r2(Lc/3), r2(Lc/3), r2(Lc - 2*r2(Lc/3))], r2rows = [["Parcela","Laboratório proporcional" + (div ? " e taxa" : ""),"Base","Repasse"]], tl = 0, tbase = 0, tprof = 0;
+  labs3.forEach(function(l){ var x = row1(1000, l); tl += l + x.tax; tbase += x.base; tprof += x.prof; r2rows.push([brl(1000), brl(l) + (div ? " + " + brl(x.tax) : ""), brl(x.base), brl(x.prof)]); });
   r2rows.push(["Total", brl(r2(tl)), brl(r2(tbase)), brl(r2(tprof))]);
   tb(r2rows, [3.2,6.3,3.2,3.3]);
-  var e3 = row1(2700, Lc);
-  p("Exemplo 3: desconto de 10% autorizado por escrito pela CLÍNICA.", {b:true});
-  var r3 = [["Item","Valor"],["Honorário de tabela " + brl(H) + " com 10% de desconto autorizado = recebido", brl(e3.rec)],["Custo laboratorial", brl(e3.lab)]];
-  if (div) r3.push(["Taxa de meio de pagamento", brl(e3.tax)]);
-  r3.push(["Base de cálculo", brl(e3.base)]); r3.push(["Repasse ao PROFISSIONAL: " + pct + "% × " + brl(e3.base), brl(e3.prof)]);
-  tb(r3, [11,5]);
-  p("Exemplo 4: refação por erro técnico do PROFISSIONAL (cláusula 5.14, b).", {b:true});
-  tb([["Item","Valor"],["Repasse original do Exemplo 1", brl(e1.prof)],["Custo da refação do laboratório (suportado pelo PROFISSIONAL)", "− " + brl(Lc)],["Repasse líquido desse procedimento", brl(r2(e1.prof - Lc))]], [11,5]);
-
-  /* ---------- Anexo IV */
-  title("ANEXO IV. DOCUMENTOS DO PROFISSIONAL");
-  tb([["Documento","Entregue","Validade"],
-    ["Carteira do CRO e certidão de regularidade (CRO-DF)","☐","________"],
-    ["CPF e documento de identidade","☐",""],
-    ["Se atuar por pessoa jurídica: contrato social, CNPJ e dados bancários da empresa","☐",""],
-    ["Comprovante de endereço","☐",""],
-    ["Apólice de seguro de responsabilidade civil profissional","☐","________"],
-    ["Comprovante de vacinação (hepatite B e demais exigidas pela vigilância sanitária)","☐",""],
-    ["Certificados de formação para áreas que exijam (implantes, harmonização etc.)","☐",""],
-    ["Dados bancários para repasse (titularidade do PROFISSIONAL ou da sua pessoa jurídica)","☐",""],
-    ["Recibo de entrega do REGIMENTO INTERNO e do POP","☐",""]], [10.2,2.4,3.4]);
+  p("Exemplo 3: refação por erro técnico do PROFISSIONAL.", {b:true});
+  tb([["Item","Valor"],["Repasse do Exemplo 1", brl(e1.prof)],["Custo da refação (suportado pelo PROFISSIONAL)", "− " + brl(Lc)],["Repasse líquido do procedimento", brl(r2(e1.prof - Lc))]], [11,5]);
   return B;
 }
 var api = {build:build, DEFAULTS:DEFAULTS, AREAS:AREAS, ext:ext};
@@ -708,7 +617,7 @@ var GROUPS = [
  ["Profissional parceiro(a)", [
    ["pNome","Nome completo","t"],["pCpf","CPF","t"],["pCro","CRO-DF nº","t"],["pEnd","Endereço","t"],["pEmail","E-mail","t"],["pTel","Telefone","t"],
    ["pj","Atua por pessoa jurídica","b"],["pjRazao","Razão social da empresa","t","pj"],["pjCnpj","CNPJ da empresa","t","pj"],["pjEnd","Endereço da empresa","t","pj"]]],
- ["Repasse (cláusula 5)", [
+ ["Repasse (cláusula 4)", [
    ["pct","% do profissional sobre a base de cálculo (a clínica fica com o resto)","n"],
    ["taxas","Taxas de cartão e antecipação","s",[["clinica","Custo da clínica (não deduz)"],["divide","Divididas (deduzem da base)"]]],
    ["taxaPct","Taxa média de meio de pagamento (%)","n","divide"],
@@ -745,17 +654,11 @@ function form(){
     h += '<div class="ct-area"><b>' + a[0] + '</b>' + a[1].map(function(x, j){ var k = i + "." + j; return '<label class="ct-chk"><input type="checkbox" data-chk="' + k + '"' + ((S.chk || {})[k] ? " checked" : "") + '> ' + x + '</label>'; }).join("") + '</div>';
   });
   h += '</div></details>';
-  h += '<details class="ct-g"><summary>Anexo II: laboratórios homologados</summary><div class="ct-fields">';
-  (cur("labs") || []).forEach(function(l, i){
-    h += '<div class="ct-area"><b>Laboratório ' + (i + 1) + '</b>' +
-      [["nome","Nome"],["contato","Telefone / e-mail"],["itens","Serviços e valores"],["data","Data da tabela"]].map(function(c){ return '<label>' + c[1] + '<input type="text" data-lab="' + i + '.' + c[0] + '" value="' + esc(l[c[0]] || "") + '"></label>'; }).join("") + '</div>';
-  });
-  h += '<button class="ct-btn" onclick="ctAddLab()">+ Adicionar laboratório</button></div></details>';
   return h;
 }
 function paper(){
   var data = {}, k; for (k in C.DEFAULTS) data[k] = cur(k);
-  data.chk = S.chk || {}; data.labs = cur("labs");
+  data.chk = S.chk || {};
   var B = C.build(data), h = "";
   B.forEach(function(b){
     if (b.t === "title") h += '<h2 class="ct-t">' + fmt(b.x) + '</h2>';
@@ -771,6 +674,106 @@ function paper(){
   });
   return h;
 }
+
+var EXPLICA = [
+ {n:"Preâmbulo", t:"Quem assina", diz:"Identifica a clínica, quem a representa, o responsável técnico no CRO-DF e o profissional.", porq:"Contrato só vale entre pessoas bem identificadas. O responsável técnico aparece porque a lei exige um dentista responsável pelo estabelecimento perante o conselho.", ex:"Se o profissional atende por uma empresa dele, o contrato diz isso e mantém a responsabilidade pessoal por tudo que ele fizer na boca do paciente."},
+ {n:"1", t:"Objeto e definições", diz:"Diz o que o profissional vai fazer (os procedimentos do Anexo I) e define quatro termos usados no cálculo do repasse: honorários recebidos, custo laboratorial, base de cálculo e custos clínicos.", porq:"A maior fonte de briga entre clínica e dentista é «o que entra na conta». Definir os termos no começo evita que cada um interprete do seu jeito. A lista de procedimentos impede que alguém faça algo para o qual não está habilitado.", ex:"Honorários recebidos são só o dinheiro que realmente caiu na conta da clínica, não o valor do orçamento. Uma coroa orçada em R$ 3.000 que o paciente ainda não pagou não conta."},
+ {n:"2", t:"Autonomia e natureza da relação", diz:"O profissional decide sozinho como tratar o paciente. O contrato é civil: não é emprego, não tem chefe, jornada fixa nem exclusividade. Ele combina os horários e pode atender em outros lugares.", porq:"É a proteção contra a Justiça do Trabalho reconhecer vínculo de emprego. Quando a clínica manda no dia a dia do dentista, o juiz pode dizer que ele é empregado e a clínica paga férias, 13º e FGTS retroativos. Seguir regras de biossegurança não é subordinação, e o contrato deixa isso escrito.", ex:"A clínica pode exigir que o dentista use máscara e esterilize o material. Não pode mandar nele qual técnica usar nem obrigá-lo a cumprir um turno fixo."},
+ {n:"3", t:"Estrutura e materiais", diz:"A clínica fornece consultório, recepção, esterilização, prontuário e os materiais de consumo padrão. Material fora do padrão só com autorização por escrito, senão o custo extra é do profissional.", porq:"Os 65% da clínica pagam essa estrutura. A regra do material fora do padrão evita que o dentista peça uma marca cara por preferência e a clínica arque com a diferença.", ex:"Se o dentista quiser um biomaterial de marca importada que a clínica não usa, a clínica precisa concordar antes. Sem acordo, a diferença sai do repasse dele."},
+ {n:"4", t:"Remuneração e repasse", diz:"O profissional recebe 35% e a clínica 65% da «base de cálculo», que é o valor recebido menos o custo do laboratório. Só o laboratório sai antes. O laboratório é comprovado com nota, a refação tem regra, só vale o dinheiro que entrou, há relatório mensal e prazo de pagamento, e o paciente só paga à clínica.", porq:"É o coração do contrato e onde mais há conflito. O laboratório sai antes porque é um custo que a clínica paga a um terceiro por conta do caso. Os demais custos ficam com a clínica porque são do negócio dela. A prova do custo, a refação e a cobrança só pela clínica protegem a clínica de repasses indevidos. O relatório, o prazo e a contestação protegem o dentista de ficar sem saber quanto vai receber.", ex:"Coroa recebida R$ 3.000, laboratório R$ 400. Base R$ 2.600. O profissional recebe 35% (R$ 910) e a clínica fica com 65% (R$ 1.690) mais os R$ 400 que já pagou ao laboratório."},
+ {n:"5", t:"Responsabilidade", diz:"Cada um responde pelo que fez. O profissional responde pelos atos clínicos dele, e a clínica responde ao paciente como a lei manda. Entre os dois, paga quem deu causa. O profissional mantém seguro de responsabilidade civil.", porq:"Perante o paciente, a lei (Código de Defesa do Consumidor) pode responsabilizar a clínica mesmo que o erro tenha sido do dentista. O contrato não muda isso, mas garante que a clínica possa cobrar do dentista a parte dele. O seguro garante que haja dinheiro para pagar uma indenização.", ex:"Se um paciente processa a clínica por um erro comprovado do dentista, a clínica paga ao paciente e depois cobra o valor do dentista, na proporção da culpa dele."},
+ {n:"6", t:"Prontuário, consentimento e retornos", diz:"Todo atendimento é registrado em até 24 horas, o paciente assina o consentimento antes de procedimentos mais sérios, o prontuário fica com a clínica, e o profissional acompanha o paciente depois.", porq:"O prontuário e o consentimento são a principal defesa de clínica e dentista em um processo. Sem registro, é a palavra do paciente contra a do profissional. Os retornos mostram quem arca com o retrabalho.", ex:"O paciente reclama que não foi avisado do risco de uma cirurgia. Com o termo assinado e o prontuário preenchido, a clínica e o dentista têm como provar o contrário."},
+ {n:"7", t:"Sigilo, dados e publicidade", diz:"O profissional guarda segredo dos pacientes e das informações da clínica (preços, margens, fornecedores), protege os dados conforme a LGPD, segue as regras de publicidade do CFO e só usa imagem de paciente com autorização. Quebra de sigilo gera multa.", porq:"Dado de saúde é sensível, e vazá-lo gera multa e processo. O CFO proíbe divulgar preço e promessa de resultado em publicidade odontológica. A multa dá peso à obrigação.", ex:"O dentista não pode postar a foto do «antes e depois» de um paciente sem autorização escrita, nem levar a lista de contatos da clínica ao sair."},
+ {n:"8", t:"Pacientes e continuidade dos tratamentos", diz:"O paciente escolhe livremente quem o trata. Por 12 meses depois do fim, o profissional não usa listas e dados da clínica para levar pacientes embora nem alicia a equipe. Ao encerrar, os tratamentos em andamento têm continuidade.", porq:"A clínica investe em captar o paciente, e o contrato impede o uso dos dados dela para levá-lo embora. Ao mesmo tempo respeita a liberdade do paciente, que o código de ética garante. A continuidade evita abandono e processo ético.", ex:"Se um paciente decide, por conta própria, seguir com o dentista que saiu, pode. O que não pode é o dentista ligar para a lista de pacientes da clínica oferecendo seus serviços."},
+ {n:"9", t:"Regularidade profissional e documentos", diz:"O profissional mantém o CRO regular, avisa se for suspenso e entrega os documentos na assinatura (CRO, seguro, vacinas, certificados, dados bancários).", porq:"Um dentista com CRO suspenso não pode atender, e a clínica responde por permitir. Os certificados comprovam quem pode fazer implante ou harmonização.", ex:"Se o CRO do profissional vence ou é suspenso e ele não avisa, a clínica pode estar permitindo exercício ilegal da profissão."},
+ {n:"10", t:"Vigência e rescisão", diz:"O contrato não tem prazo final. Qualquer parte sai com aviso de 30 dias (15 dias nos primeiros 90). Há saída imediata por falta grave, acerto final em 30 dias e devolução de chaves e acessos.", porq:"Aviso prévio dá tempo de reorganizar agenda e pacientes. A lista de faltas graves evita discussão sobre «o que justifica sair na hora». O período de experiência permite desfazer rápido uma parceria que não funcionou.", ex:"Se o dentista receber dinheiro do paciente por fora, a clínica pode encerrar na hora, sem aviso."},
+ {n:"11", t:"Disposições gerais e foro", diz:"Como as partes se comunicam, que podem assinar de forma eletrônica, que o contrato não pode ser passado a terceiros, que o que está escrito vale mais que o regimento interno em matéria de dinheiro, que se tenta mediação antes de processar, e que o foro é Brasília.", porq:"São as regras de «arrumação» que evitam brigas processuais. A mediação é mais rápida e barata que um processo.", ex:"Uma mensagem de WhatsApp para o contato do contrato vale como comunicação escrita, mas uma notificação formal pode ser feita por carta."},
+ {n:"Anexos", t:"Anexo I (procedimentos) e Anexo II (exemplos)", diz:"O Anexo I marca o que o profissional pode fazer e a versão da tabela de preços. O Anexo II mostra, com números, como o repasse é calculado em cada situação.", porq:"Os exemplos transformam a fórmula em conta que qualquer pessoa confere. Reduzem a chance de o dentista achar que o cálculo foi diferente do combinado.", ex:"Se houver dúvida sobre o repasse de uma coroa parcelada, o exemplo 2 mostra parcela a parcela como a dedução do laboratório é feita."}
+];
+var GLOSS = [
+ ["Base de cálculo","O valor que o profissional recebe 35% em cima: o que o paciente pagou, menos o custo do laboratório."],
+ ["Custo laboratorial","O que a clínica paga ao laboratório de prótese pelo trabalho do caso (coroa, faceta, protocolo etc.)."],
+ ["Custos clínicos","Todo o resto do custo da clínica (material, implante, aluguel, equipe). Não entra na dedução."],
+ ["Vínculo empregatício","Quando a Justiça considera que o profissional é, na prática, empregado. É o principal risco de contrato mal feito."],
+ ["Chargeback","Quando o paciente contesta a compra no cartão e o dinheiro volta. Não há repasse sobre ele."],
+ ["Aditivo","Documento escrito, assinado pelos dois, que muda o contrato. Sem ele, mudanças não valem."],
+ ["LGPD","Lei que protege os dados pessoais. Dado de saúde é «sensível» e exige cuidado extra."],
+ ["Não aliciamento","Proibição de usar os dados da clínica para levar pacientes ou equipe embora."]
+];
+var ATENCAO = [
+ {n:"4.2 e 4.3", t:"Base de cálculo e custo do laboratório", nivel:"Alta", porq:"É onde está o dinheiro. Qualquer erro aqui vira repasse errado, e repasse errado vira briga e processo.", conferir:"Confirme o percentual (35/65), se as taxas de cartão ficam com a clínica ou são divididas, e se a clínica tem as ordens de serviço e notas de cada laboratório.", risco:"Se não houver comprovação, o dentista pode questionar o desconto do laboratório, ou a clínica pode ficar sem como cobrar."},
+ {n:"4.4", t:"Custos clínicos que não são deduzidos", nivel:"Alta", porq:"É a regra que você definiu: só o laboratório sai antes. Implantes e componentes pesam em cirurgias grandes.", conferir:"Releia a lista e confirme que implantes, componentes e biomateriais devem mesmo ficar com a clínica.", risco:"Se o dentista entender que implante é «custo do caso», cobrará dedução. Estando escrito, a regra é clara."},
+ {n:"4.5 e 4.6", t:"Só o recebido, estornos e refação", nivel:"Alta", porq:"Protege contra pagar repasse de dinheiro que não entrou ou que voltou, e define quem paga quando o laboratório refaz um trabalho.", conferir:"Revise quem decide se o erro foi do dentista, do laboratório ou do paciente (apuração conjunta em 5 dias úteis).", risco:"Sem regra de refação, o custo costuma virar disputa a cada trabalho refeito."},
+ {n:"4.7 e 4.8", t:"Relatório, prazo e cobrança só pela clínica", nivel:"Alta", porq:"O relatório mensal e o prazo dão segurança ao dentista, e a cobrança exclusiva pela clínica protege a receita dela.", conferir:"Confirme se a clínica consegue emitir o relatório até o dia definido e pagar no dia combinado.", risco:"Atraso de repasse incontroverso por mais de 30 dias, após notificação, permite ao dentista rescindir na hora (cláusula 10.3)."},
+ {n:"2", t:"Autonomia e ausência de vínculo", nivel:"Alta", porq:"É a base legal da parceria. Se a prática do dia a dia contradiz o contrato, a Justiça do Trabalho pode ignorar o papel.", conferir:"Na rotina, não imponha horário fixo, não mande na técnica e não exija exclusividade.", risco:"Reconhecimento de vínculo gera custos trabalhistas retroativos para a clínica."},
+ {n:"5", t:"Responsabilidade e seguro", nivel:"Média", porq:"Define quem paga quando algo dá errado e garante que haja um seguro para cobrir.", conferir:"Defina a cobertura mínima do seguro e peça a apólice na assinatura.", risco:"Sem seguro, uma indenização grande pode não ser paga por quem causou o dano, e a clínica fica exposta."},
+ {n:"7.4", t:"Multa por quebra de sigilo", nivel:"Média", porq:"Dá peso à proteção dos dados e das informações da clínica.", conferir:"Defina um valor razoável. Multa exagerada pode ser reduzida pelo juiz.", risco:"Campo em branco no contrato enfraquece a cláusula."},
+ {n:"8.1", t:"Não aliciamento por 12 meses", nivel:"Média", porq:"Protege o investimento da clínica em captar pacientes e formar equipe.", conferir:"Peça ao advogado para avaliar o prazo e o alcance.", risco:"Cláusula muito ampla pode ser considerada abusiva. A atual preserva a liberdade do paciente."},
+ {n:"10.2 e 10.3", t:"Aviso e falta grave", nivel:"Média", porq:"Define como sair do contrato e quando se pode sair na hora.", conferir:"Confirme os prazos (30 e 15 dias) e se a lista de falta grave reflete o que você considera inaceitável.", risco:"Sem regra clara, qualquer saída vira conflito."}
+];
+var MUDOU_REMOVIDO = [
+ ["Fixo mensal e 1% variável","Flamboyant","O modelo da Rayane é percentual sobre o recebido (35/65), outro tipo de remuneração."],
+ ["Rescisão sem aviso, a qualquer tempo","Flamboyant","Deixa o profissional sem prazo para se reorganizar e pode ser considerada abusiva. Entrou aviso de 30 dias."],
+ ["«Obedecer às instruções do contratante»","Flamboyant","Indica subordinação, que é o que a Justiça do Trabalho usa para reconhecer vínculo de emprego."],
+ ["Responsabilidade ilimitada do profissional (inclusive lucros cessantes)","Flamboyant","Desequilibrada e fácil de derrubar. Ficou responsabilidade proporcional à culpa."],
+ ["Cláusulas repetidas, valor por extenso errado e referências a Goiânia","Flamboyant","Erros e repetições enfraquecem o documento."],
+ ["Custos de laboratório «a definir entre as partes»","Rayane","Era a brecha que gerava dúvida. Agora o laboratório está definido na cláusula 4."],
+ ["Anexo de laboratórios homologados (pedido seu)","Versão anterior","Você pediu para tirar. A regra agora é laboratório escolhido de comum acordo, com orçamento aprovado por escrito."],
+ ["Anexo de documentos do profissional","Versão anterior","Virou uma frase na cláusula 9.2."],
+ ["Tabela de definições longa, cláusulas de estrutura e de obrigações comuns","Versão anterior","Ficou enxuto: definições em 1.3 e as obrigações comuns foram absorvidas pelas cláusulas específicas."]
+];
+var MUDOU_NOVO = [
+ ["Base de cálculo com desconto do laboratório","Sua regra: 35% só depois de tirar o laboratório. Antes, o contrato não dizia isso."],
+ ["Prova do custo (ordem de serviço e nota)","Impede dedução sem documento e protege o dentista de descontos que ele não consegue conferir."],
+ ["Regra de refação do laboratório","Define quem paga quando o laboratório refaz um trabalho."],
+ ["Cobrança só pela clínica e desconto só com autorização","Protege a receita e o repasse: sem isso, cada um combina um preço."],
+ ["Relatório mensal, contestação e prazo de pagamento","Dá segurança de quando e quanto o profissional recebe."],
+ ["Seguro de responsabilidade civil do profissional","Garante que haja quem pague uma indenização."],
+ ["Não aliciamento de pacientes e equipe","Protege o investimento da clínica em captar e formar equipe."],
+ ["Período de experiência de 90 dias com aviso curto","Permite desfazer rápido uma parceria que não funcionou."],
+ ["Mediação antes do foro","Resolver conversando é mais rápido e barato."],
+ ["Exemplos numéricos (Anexo II)","Qualquer pessoa confere a conta do repasse."]
+];
+var MUDOU_MANTIDO = [
+ ["Autonomia, natureza civil e ausência de exclusividade","Contrato da Rayane. Reforça a proteção contra vínculo."],
+ ["Só vale o que foi efetivamente pago; estornos e chargeback","Contrato da Rayane. Evita pagar repasse de dinheiro que não entrou."],
+ ["Prontuário, consentimento, LGPD e publicidade","Contrato da Rayane. Protege paciente, dentista e clínica."],
+ ["Continuidade dos tratamentos","Contrato da Rayane. Evita abandono do paciente."],
+ ["Confidencialidade com multa, lista de faltas graves e dever de comunicar","Flamboyant. Aproveitado e tornado bilateral."],
+ ["Foro de Brasília","Contrato da Rayane."]
+];
+function tbl(head, rows){ return '<div class="tblw"><table><tr>' + head.map(function(h){ return '<th>' + h + '</th>'; }).join("") + '</tr>' + rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td>' + (i === 0 ? '<b>' + esc(c) + '</b>' : esc(c)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table></div>'; }
+function vExplica(){
+  var h = '<p class="lead">Cada cláusula do contrato em linguagem simples: o que ela diz, por que existe e um exemplo do dia a dia. Os números das cláusulas são os mesmos do contrato.</p>';
+  EXPLICA.forEach(function(c){
+    h += '<div class="card ct-ex"><div class="ct-n">' + esc(c.n) + '</div><div><h3>' + esc(c.t) + '</h3><p><b>O que diz.</b> ' + esc(c.diz) + '</p><p><b>Por que existe.</b> ' + esc(c.porq) + '</p><p class="ct-eg"><b>Exemplo.</b> ' + esc(c.ex) + '</p></div></div>';
+  });
+  h += '<h2>Palavras que aparecem no contrato</h2>' + tbl(["Termo","Significado simples"], GLOSS);
+  return h;
+}
+function vAtencao(){
+  var h = '<p class="lead">As cláusulas que mais exigem atenção antes de assinar, em ordem de importância. «Alta» é onde há mais dinheiro ou mais risco jurídico.</p>';
+  ATENCAO.forEach(function(c){
+    h += '<div class="card ct-ex"><div class="ct-n">' + esc(c.n) + '</div><div><h3>' + esc(c.t) + ' <span class="tag ' + (c.nivel === "Alta" ? "bad" : "warn") + '">' + c.nivel + '</span></h3><p><b>Por que importa.</b> ' + esc(c.porq) + '</p><p><b>O que conferir.</b> ' + esc(c.conferir) + '</p><p class="ct-eg"><b>Risco se errar.</b> ' + esc(c.risco) + '</p></div></div>';
+  });
+  h += '<div class="callout warn"><b>Antes da primeira assinatura</b>Peça a um advogado para revisar o contrato e a um contador para confirmar retenções de impostos e a nota fiscal do profissional. Preencha todos os campos amarelos.</div>';
+  return h;
+}
+function vMudou(){
+  var h = '<p class="lead">O que saiu e o que entrou ao juntar o contrato modelo de Goiânia (Flamboyant) com o contrato da Rayane (parceria 35/65), e como o texto foi enxugado.</p>';
+  h += '<div class="callout ok"><b>Versão enxuta</b>O contrato passou de 19 cláusulas, 4 anexos e cerca de 3.800 palavras para 11 cláusulas, 2 anexos curtos e cerca de 2.300 palavras (assinaturas e exemplos incluídos), sem perder as proteções principais.</div>';
+  h += '<h2>O que foi retirado e por quê</h2>' + tbl(["O que saiu","De onde","Por que saiu"], MUDOU_REMOVIDO);
+  h += '<h2>O que foi acrescentado e por quê</h2>' + tbl(["O que entrou","Por que entrou"], MUDOU_NOVO);
+  h += '<h2>O que foi mantido</h2>' + tbl(["O que ficou","Origem e motivo"], MUDOU_MANTIDO);
+  h += '<h2>Decisões que ficaram com você</h2><div class="card"><ul class="clean"><li><b>Taxas de cartão e antecipação:</b> padrão é custo da clínica. Na aba Contrato, em «Repasse», dá para trocar para divididas.</li><li><b>Implantes e componentes:</b> ficam como custo clínico, como você definiu.</li><li><b>Valores propostos por mim:</b> multa de sigilo, seguro mínimo, pagamento no 10º dia e aviso de 30 dias (15 nos primeiros 90). Todos editáveis.</li><li><b>Pacientes trazidos pelo profissional:</b> mesmo 35/65. Outro percentual entra por aditivo (cláusula 4.9).</li></ul></div>';
+  return h;
+}
+window.ctTab = function(t){
+  document.querySelectorAll(".ct-pane").forEach(function(p){ p.style.display = p.dataset.p === t ? "" : "none"; });
+  document.querySelectorAll(".ct-tab").forEach(function(b){ b.classList.toggle("on", b.dataset.t === t); });
+  if (t !== "contrato"){ var el = document.getElementById("ct-p-" + t); if (el && !el.dataset.r){ el.innerHTML = t === "explica" ? vExplica() : (t === "atencao" ? vAtencao() : vMudou()); el.dataset.r = "1"; } }
+  window.scrollTo(0, 0);
+};
 function toggleDeps(){
   document.querySelectorAll("[data-dep]").forEach(function(el){
     var dep = el.dataset.dep, ok = dep === "pj" ? !!cur("pj") : (dep === "divide" ? cur("taxas") === "divide" : true);
@@ -800,7 +803,6 @@ window.ctReset = function(){
   if (!confirm("Voltar todos os campos aos valores padrão? Os dados que você digitou serão apagados deste navegador.")) return;
   S = {}; save(); init();
 };
-window.ctAddLab = function(){ var l = (cur("labs") || []).slice(); l.push({nome:"",contato:"",itens:"",data:""}); S.labs = l; save(); document.getElementById("ct-form").innerHTML = form(); refresh(); };
 function onInput(e){
   var t = e.target, d = t.dataset;
   if (d.f){
@@ -808,7 +810,6 @@ function onInput(e){
     if (typeof def === "number") v = v === "" ? def : Number(v);
     S[d.f] = v;
   } else if (d.chk){ S.chk = S.chk || {}; S.chk[d.chk] = t.checked; }
-  else if (d.lab){ var p = d.lab.split("."), l = (cur("labs") || []).map(function(x){ return Object.assign({}, x); }); l[p[0]][p[1]] = t.value; S.labs = l; }
   else return;
   save(); refresh();
 }
@@ -817,7 +818,7 @@ function init(){
   document.getElementById("ct-form").innerHTML = form();
   var f = document.getElementById("ct-form");
   if (!f.dataset.b){ f.dataset.b = "1"; f.addEventListener("input", onInput); f.addEventListener("change", onInput); }
-  refresh();
+  refresh(); window.ctTab("contrato");
 }
 onView("cli-contrato", init);
 
@@ -836,6 +837,14 @@ registerView("cli-contrato", `
 .ct-area b{font-size:12px}
 .ct-btn,.ct-bar button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;background:#fff;cursor:pointer}
 .ct-btn.p,.ct-bar button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ct-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px;border-bottom:1.5px solid var(--line);padding-bottom:10px}
+.ct-tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.ct-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ct-ex{display:flex;gap:14px;margin-bottom:10px;align-items:flex-start}
+.ct-ex h3{font:600 17px var(--serif);margin:0 0 6px}
+.ct-ex p{margin:0 0 6px;font-size:13.5px}
+.ct-eg{color:var(--mute)}
+.ct-n{flex:none;min-width:44px;height:30px;padding:0 8px;border-radius:15px;background:var(--gold-grad);color:#2B1D0A;font:600 12px var(--sans);display:grid;place-items:center;white-space:nowrap}
 .ct-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .ct-paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 38px;box-shadow:0 4px 18px rgba(62,44,22,.08);font:13px/1.55 Arial,Helvetica,sans-serif;color:#222}
 .ct-paper p{margin:0 0 8px;text-align:justify}
@@ -852,7 +861,7 @@ registerView("cli-contrato", `
 @media print{
   @page{size:A4;margin:18mm 17mm}
   html,body{background:#fff!important}
-  aside.side,header.top,.scrim,.ct-side,.ct-bar,.crumb,.ct-head,.ct-note{display:none!important}
+  aside.side,header.top,.scrim,.ct-side,.ct-bar,.crumb,.ct-head,.ct-note,.ct-tabs{display:none!important}
   main{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
   .ct-wrap{display:block}
   .ct-paper{border:0!important;box-shadow:none!important;padding:0!important;border-radius:0}
@@ -864,9 +873,11 @@ registerView("cli-contrato", `
 <div class="crumb">Clínica</div>
 <div class="ct-head">
 <h1>Contrato de <em>parceria</em> com o profissional</h1>
-<p class="lead">Contrato único de parceria para prestação autônoma de serviços odontológicos, com repasse de 35% sobre o valor recebido depois de descontar o laboratório. Preencha os dados à esquerda, confira o contrato ao lado e clique em «Gerar PDF».</p>
+<p class="lead">Contrato único de parceria para prestação autônoma de serviços odontológicos, com repasse de 35% sobre o valor recebido depois de descontar o laboratório. Preencha os dados na aba «Contrato», confira o texto e clique em «Gerar PDF». Nas outras abas: explicação simples de cada cláusula, cláusulas de atenção e o que mudou e por quê.</p>
 <div class="callout warn ct-note"><b>Antes de usar</b>Modelo preparado em 08/12/2026 a partir do comparativo dos dois contratos. Peça a um advogado para revisar antes da primeira assinatura. Campos amarelos no texto ainda estão em branco. Os dados ficam salvos só neste navegador.</div>
 </div>
+<div class="ct-tabs"><button class="ct-tab on" data-t="contrato" onclick="ctTab('contrato')">Contrato</button><button class="ct-tab" data-t="explica" onclick="ctTab('explica')">Explicação simples</button><button class="ct-tab" data-t="atencao" onclick="ctTab('atencao')">Cláusulas de atenção</button><button class="ct-tab" data-t="mudou" onclick="ctTab('mudou')">O que mudou e por quê</button></div>
+<div class="ct-pane" data-p="contrato">
 <div class="ct-bar">
   <button class="p" onclick="ctPrint()">Gerar PDF</button>
   <button onclick="ctNext()">Próximo campo em branco</button>
@@ -877,6 +888,10 @@ registerView("cli-contrato", `
   <div class="ct-side" id="ct-form"></div>
   <div class="ct-paper" id="ct-paper"></div>
 </div>
+</div>
+<div class="ct-pane" data-p="explica" id="ct-p-explica" style="display:none"></div>
+<div class="ct-pane" data-p="atencao" id="ct-p-atencao" style="display:none"></div>
+<div class="ct-pane" data-p="mudou" id="ct-p-mudou" style="display:none"></div>
 <p class="src ct-note">Em «Gerar PDF» escolha o destino «Salvar como PDF» na janela de impressão. Fonte: Contrato_Parceria_Profissional_Sorriso_Capital.docx e Comparativo_e_decisoes_do_contrato.md.</p>
 `);
 
