@@ -462,7 +462,7 @@ var DEFAULTS = {
   end:"SCS Quadra 08, Bloco B50, Sala 840, 8º andar, Venâncio 2000, Brasília/DF",
   repNome:"Rayane Padilha de Souza Basílio", repCpf:"", rt:"",
   pNome:"", pCpf:"", pCro:"", pEnd:"", pEmail:"", pTel:"", pj:false, pjRazao:"", pjCnpj:"", pjEnd:"",
-  pct:35, diaRel:5, diaPag:10, contest:5, aviso:30, avisoExp:15, exp:90, alicia:12, sigilo:5,
+  modo:"pct", fixos:[{proc:"",valor:""},{proc:"",valor:""},{proc:"",valor:""}], pct:35, diaRel:5, diaPag:10, contest:5, aviso:30, avisoExp:15, exp:90, alicia:12, sigilo:5,
   multa:"", seguroProf:"", seguroClin:"", inicio:"", assin:"", taxas:"clinica", taxaPct:3, tabVersao:"",
   t1n:"", t1c:"", t2n:"", t2c:"",
   chk:{}
@@ -475,7 +475,10 @@ function build(d0){
   function N(key){ var n = num(key); return n + " (" + ext(n) + ")"; }
   function O(key){ var n = num(key); return n + "º (" + (ORD[n] || String(n)) + ")"; }
   var pct = Math.min(100, Math.max(0, num("pct"))), pcl = 100 - pct, P = pct/100;
-  var div = d.taxas === "divide", tx = Math.max(0, num("taxaPct")) / 100;
+  var modo = d.modo === "fixo" || d.modo === "misto" ? d.modo : "pct", usaPct = modo !== "fixo", usaFixo = modo !== "pct";
+  var div = usaPct && d.taxas === "divide", tx = Math.max(0, num("taxaPct")) / 100;
+  function money(x){ var t = String(x === undefined || x === null ? "" : x).trim().replace(/R\$\s*/, ""); if (!t) return null; t = t.indexOf(",") >= 0 ? t.replace(/\./g, "").replace(",", ".") : t; var n = parseFloat(t); return isFinite(n) ? n : null; }
+  var fixos = (d.fixos || []).filter(function(f){ return String(f.proc || "").trim() || money(f.valor) !== null; });
   var B = [];
   function title(x){ B.push({t:"title", x:x}); }
   function p(x, o){ var b = {t:"p", x:x}; if (o) for (var q in o) b[q] = o[q]; B.push(b); }
@@ -494,7 +497,11 @@ function build(d0){
   cl("CLÁUSULA 1. OBJETO E DEFINIÇÕES");
   it("1.1.", "O PROFISSIONAL prestará, com autonomia, serviços odontológicos aos pacientes atendidos nas dependências da CLÍNICA, nos procedimentos do Anexo I, respeitadas sua habilitação, sua inscrição no CRO e as normas legais, sanitárias e éticas (Leis nº 4.324/1964 e 5.081/1966, Resolução CFO nº 63/2005 e Código de Ética Odontológica).");
   it("1.2.", "O PROFISSIONAL só realiza procedimentos para os quais esteja habilitado e que constem do Anexo I. Incluir outro procedimento exige aditivo escrito.");
-  it("1.3.", "Para este contrato: (a) HONORÁRIOS RECEBIDOS são os valores efetivamente pagos pelo paciente à CLÍNICA por procedimento executado pelo PROFISSIONAL e disponibilizados em conta da CLÍNICA; (b) CUSTO LABORATORIAL é o valor cobrado por laboratório terceirizado de prótese, ortodontia ou serviço semelhante pelo trabalho do caso (coroas, próteses, protocolos, facetas e lentes, núcleos, placas, guias cirúrgicos), comprovado conforme a cláusula 4.3; (c) BASE DE CÁLCULO é os HONORÁRIOS RECEBIDOS menos o CUSTO LABORATORIAL" + (div ? " e as taxas de meio de pagamento incidentes" : "") + "; (d) CUSTOS CLÍNICOS são os demais custos da CLÍNICA, listados na cláusula 4.4, que não são deduzidos.");
+  var defs = "Para este contrato: (a) HONORÁRIOS RECEBIDOS são os valores efetivamente pagos pelo paciente à CLÍNICA por procedimento executado pelo PROFISSIONAL e disponibilizados em conta da CLÍNICA; (b) CUSTO LABORATORIAL é o valor cobrado por laboratório terceirizado de prótese, ortodontia ou serviço semelhante pelo trabalho do caso (coroas, próteses, protocolos, facetas e lentes, núcleos, placas, guias cirúrgicos), comprovado conforme a cláusula 4.3";
+  if (usaPct) defs += "; (c) BASE DE CÁLCULO é os HONORÁRIOS RECEBIDOS menos o CUSTO LABORATORIAL" + (div ? " e as taxas de meio de pagamento incidentes" : "") + "; (d) CUSTOS CLÍNICOS são os demais custos da CLÍNICA, listados na cláusula 4.4, que não são deduzidos";
+  else defs += "; (c) VALOR FIXO é o valor por procedimento da tabela do Anexo II; (d) CUSTOS CLÍNICOS são os demais custos da CLÍNICA, listados na cláusula 4.4, que não reduzem o repasse";
+  if (modo === "misto") defs += "; (e) VALOR FIXO é o valor por procedimento da tabela do Anexo II";
+  it("1.3.", defs + ".");
 
   /* ---------- 2 */
   cl("CLÁUSULA 2. AUTONOMIA E NATUREZA DA RELAÇÃO");
@@ -514,14 +521,23 @@ function build(d0){
   custos.push("tributos sobre a receita da CLÍNICA");
   var custosTxt = custos.map(function(c,i){ return "(" + String.fromCharCode(97+i) + ") " + c; }).join("; ");
   cl("CLÁUSULA 4. REMUNERAÇÃO E REPASSE");
-  it("4.1.", "Cabem ao PROFISSIONAL " + proprio + " da BASE DE CÁLCULO e à CLÍNICA " + clin + ", mais o valor do CUSTO LABORATORIAL que a CLÍNICA tenha adiantado ao laboratório. Os " + pcl + "% remuneram estrutura, materiais, recepção, captação de pacientes e despesas administrativas.");
-  it("4.2.", "Base de cálculo. A BASE DE CÁLCULO é calculada por procedimento, deduzindo-se dos HONORÁRIOS RECEBIDOS " + (div ? "somente o CUSTO LABORATORIAL e as taxas de cartão, antecipação e plataformas de pagamento incidentes" : "somente o CUSTO LABORATORIAL") + ". Em pagamento parcelado, a dedução é proporcional a cada valor recebido: base da parcela = valor recebido − (valor recebido ÷ honorário total × CUSTO LABORATORIAL)" + (div ? " − taxas da parcela" : "") + ". Exemplos no Anexo II.");
-  it("4.3.", "Laboratório. A CLÍNICA adianta o pagamento ao laboratório e o recupera pela dedução acima. O CUSTO LABORATORIAL só é deduzido com ordem de serviço do laboratório (paciente e procedimento identificados) e nota fiscal ou comprovante de pagamento, e o PROFISSIONAL pode pedir cópia em " + N("contest") + " dias úteis. O laboratório é escolhido de comum acordo; valor acima do orçamento previamente aprovado por escrito pela CLÍNICA é suportado pelo PROFISSIONAL e abatido de seu repasse. Se o paciente não pagar, a CLÍNICA não cobra o custo já adiantado do PROFISSIONAL, salvo se o cancelamento ou a inadimplência decorrer de ato dele.");
-  it("4.4.", "Custos clínicos. Não reduzem a BASE DE CÁLCULO, por serem da CLÍNICA: " + custosTxt + ".");
+  var t41 = "Cabem ao PROFISSIONAL " + proprio + " da BASE DE CÁLCULO e à CLÍNICA " + clin + ", mais o valor do CUSTO LABORATORIAL que a CLÍNICA tenha adiantado ao laboratório. Os " + pcl + "% remuneram estrutura, materiais, recepção, captação de pacientes e despesas administrativas.";
+  var fixoTxt = "pagará ao PROFISSIONAL o VALOR FIXO por procedimento da tabela do Anexo II. O valor fixo remunera o ato clínico e não varia com o preço cobrado do paciente; o restante fica com a CLÍNICA, que arca com a estrutura, os materiais e o CUSTO LABORATORIAL.";
+  if (modo === "fixo") t41 = "Pelos procedimentos efetivamente realizados pelo PROFISSIONAL e efetivamente pagos pelos pacientes, a CLÍNICA " + fixoTxt;
+  if (modo === "misto") t41 = "Pelos procedimentos efetivamente realizados pelo PROFISSIONAL e efetivamente pagos pelos pacientes, a remuneração é: (a) para os procedimentos da tabela de valores fixos do Anexo II, a CLÍNICA " + fixoTxt + " (b) para os demais procedimentos, cabem ao PROFISSIONAL " + proprio + " da BASE DE CÁLCULO e à CLÍNICA " + clin + ", mais o CUSTO LABORATORIAL adiantado pela CLÍNICA. Os percentuais remuneram estrutura, materiais, recepção, captação de pacientes e despesas administrativas.";
+  it("4.1.", t41);
+  var t42 = usaPct ? "Base de cálculo. A BASE DE CÁLCULO é calculada por procedimento, deduzindo-se dos HONORÁRIOS RECEBIDOS " + (div ? "somente o CUSTO LABORATORIAL e as taxas de cartão, antecipação e plataformas de pagamento incidentes" : "somente o CUSTO LABORATORIAL") + ". Em pagamento parcelado, a dedução é proporcional a cada valor recebido: base da parcela = valor recebido − (valor recebido ÷ honorário total × CUSTO LABORATORIAL)" + (div ? " − taxas da parcela" : "") + ". Exemplos no Anexo II." : "";
+  var t42f = "Valor fixo. O VALOR FIXO é devido por procedimento concluído e efetivamente recebido pela CLÍNICA; em pagamento parcelado, é devido proporcionalmente a cada valor recebido. Não sofre dedução de CUSTO LABORATORIAL nem de CUSTOS CLÍNICOS, e nunca excede o valor efetivamente recebido pelo procedimento. Exemplos no Anexo II.";
+  it("4.2.", modo === "fixo" ? t42f : (modo === "misto" ? t42 + " Nos procedimentos de valor fixo, o VALOR FIXO é devido por procedimento concluído e efetivamente recebido, proporcionalmente em caso de parcelamento, sem dedução de laboratório ou de custos clínicos, e nunca excede o valor efetivamente recebido." : t42));
+  var t43 = "Laboratório. A CLÍNICA adianta o pagamento ao laboratório" + (usaPct ? " e o recupera pela dedução acima" : "") + ". O CUSTO LABORATORIAL só é deduzido com ordem de serviço do laboratório (paciente e procedimento identificados) e nota fiscal ou comprovante de pagamento, e o PROFISSIONAL pode pedir cópia em " + N("contest") + " dias úteis. O laboratório é escolhido de comum acordo; valor acima do orçamento previamente aprovado por escrito pela CLÍNICA é suportado pelo PROFISSIONAL e abatido de seu repasse. Se o paciente não pagar, a CLÍNICA não cobra o custo já adiantado do PROFISSIONAL, salvo se o cancelamento ou a inadimplência decorrer de ato dele.";
+  if (modo === "fixo") t43 = "Laboratório. O CUSTO LABORATORIAL é adiantado e suportado pela CLÍNICA e não reduz o VALOR FIXO. O laboratório é escolhido de comum acordo; valor acima do orçamento previamente aprovado por escrito pela CLÍNICA é suportado pelo PROFISSIONAL e abatido de seu repasse. Se o paciente não pagar, a CLÍNICA não cobra o custo já adiantado do PROFISSIONAL, salvo se o cancelamento ou a inadimplência decorrer de ato dele.";
+  if (modo === "misto") t43 = t43.replace("Laboratório. A CLÍNICA adianta o pagamento ao laboratório e o recupera pela dedução acima.", "Laboratório. A CLÍNICA adianta o pagamento ao laboratório e, nos procedimentos pagos por percentual, o recupera pela dedução da cláusula 4.2; nos de valor fixo, o custo é da CLÍNICA e não reduz o VALOR FIXO.");
+  it("4.3.", t43);
+  it("4.4.", "Custos clínicos. Não reduzem " + (usaPct ? "a BASE DE CÁLCULO" : "o VALOR FIXO") + ", por serem da CLÍNICA: " + custosTxt + ".");
   it("4.5.", "Só o que foi efetivamente recebido conta. Valores cancelados, não pagos, estornados ou em chargeback não geram repasse, e não se cobra repasse sobre valores projetados ou agendados. Valores de cartão contam quando disponibilizados à CLÍNICA. Estornos posteriores ao repasse, devidamente demonstrados, são compensados nos repasses seguintes; se não houver repasse futuro, o PROFISSIONAL devolve a diferença em 30 (trinta) dias.");
   it("4.6.", "Refação de laboratório. Por falha do laboratório, a CLÍNICA cobra do laboratório. Por erro técnico do PROFISSIONAL comprovado (moldagem, preparo, registro de mordida, cor ou instrução ao laboratório), o custo da refação é dele e abatido do repasse. Por fatores do paciente ou biológicos, sem culpa de ninguém, a refação é CUSTO LABORATORIAL do mesmo procedimento. A causa é apurada em conjunto em até 5 (cinco) dias úteis.");
-  it("4.7.", "Relatório e pagamento. Até o " + O("diaRel") + " dia útil de cada mês, a CLÍNICA entrega relatório do mês anterior com os valores recebidos por paciente (iniciais ou nº de prontuário) e procedimento, o CUSTO LABORATORIAL deduzido, a BASE DE CÁLCULO e o repasse. O PROFISSIONAL pode contestar por escrito em " + N("contest") + " dias úteis; sem contestação, o relatório está aprovado. O repasse é pago até o " + O("diaPag") + " dia do mês seguinte, por transferência para conta do PROFISSIONAL (ou de sua pessoa jurídica), mediante nota fiscal ou documento fiscal equivalente entregue em até 2 dias úteis após o relatório; o atraso na nota adia o pagamento. A parte incontroversa é paga mesmo havendo contestação. Cada parte paga os tributos que lhe competem, e a CLÍNICA faz as retenções que a lei exigir.");
-  it("4.8.", "Preços e descontos. Os preços são os da tabela da CLÍNICA. Descontos, cortesias e mudança de prazo de pagamento dependem de autorização prévia e escrita da CLÍNICA e reduzem o repasse proporcionalmente; sem autorização, o desconto é suportado pelo PROFISSIONAL. Todo pagamento é feito exclusivamente à CLÍNICA: receber valor direto do paciente é falta grave.");
+  it("4.7.", "Relatório e pagamento. Até o " + O("diaRel") + " dia útil de cada mês, a CLÍNICA entrega relatório do mês anterior com os valores recebidos por paciente (iniciais ou nº de prontuário) e procedimento, o CUSTO LABORATORIAL" + (usaPct ? " deduzido, a BASE DE CÁLCULO" : ", o VALOR FIXO aplicado") + " e o repasse. O PROFISSIONAL pode contestar por escrito em " + N("contest") + " dias úteis; sem contestação, o relatório está aprovado. O repasse é pago até o " + O("diaPag") + " dia do mês seguinte, por transferência para conta do PROFISSIONAL (ou de sua pessoa jurídica), mediante nota fiscal ou documento fiscal equivalente entregue em até 2 dias úteis após o relatório; o atraso na nota adia o pagamento. A parte incontroversa é paga mesmo havendo contestação. Cada parte paga os tributos que lhe competem, e a CLÍNICA faz as retenções que a lei exigir.");
+  it("4.8.", "Preços e descontos. Os preços são os da tabela da CLÍNICA. Descontos, cortesias e mudança de prazo de pagamento dependem de autorização prévia e escrita da CLÍNICA e " + (usaPct ? "reduzem o repasse proporcionalmente" : "podem reduzir o repasse, respeitado o limite da cláusula 4.2") + "; sem autorização, o desconto é suportado pelo PROFISSIONAL. Todo pagamento é feito exclusivamente à CLÍNICA: receber valor direto do paciente é falta grave.");
   it("4.9.", "Convênios, planos e campanhas dependem de aditivo escrito. Qualquer mudança de percentual, base ou forma de repasse só vale por aditivo assinado, para procedimentos futuros.");
 
   /* ---------- 5 */
@@ -584,25 +600,44 @@ function build(d0){
   tb(rowsA, [3.6, 9.4, 3.0]);
 
   /* ---------- Anexo II */
-  title("ANEXO II. EXEMPLOS DE CÁLCULO DO REPASSE");
-  p("Valores ilustrativos, não são preços da CLÍNICA. Percentual do profissional: " + pct + "%" + (div ? "; taxa de meio de pagamento: " + String(d.taxaPct).replace(".", ",") + "%" : "") + ".", {i:true});
+  title(usaFixo ? "ANEXO II. VALORES FIXOS E EXEMPLOS DE CÁLCULO DO REPASSE" : "ANEXO II. EXEMPLOS DE CÁLCULO DO REPASSE");
+  if (usaFixo){
+    p("Tabela de valores fixos por procedimento" + (modo === "misto" ? " (procedimentos não listados seguem o percentual)" : "") + ":", {b:true});
+    var rf = [["Procedimento","Valor fixo ao PROFISSIONAL"]];
+    if (fixos.length) fixos.forEach(function(f){ var m = money(f.valor); rf.push([String(f.proc || "").trim() || "⟦procedimento⟧", m === null ? "⟦valor⟧" : brl(m)]); });
+    else rf.push(["⟦procedimento⟧","⟦valor⟧"]);
+    tb(rf, [11,5]);
+  }
+  p("Valores ilustrativos, não são preços da CLÍNICA." + (usaPct ? " Percentual do profissional: " + pct + "%" + (div ? "; taxa de meio de pagamento: " + String(d.taxaPct).replace(".", ",") + "%" : "") + "." : ""), {i:true});
   var H = 3000, Lc = 400;
   function row1(rec, lab){ var tax = div ? r2(rec * tx) : 0; var base = r2(rec - lab - tax); var prof = r2(base * P); return {rec:rec, lab:lab, tax:tax, base:base, prof:prof, cli:r2(base - prof)}; }
   var e1 = row1(H, Lc);
-  p("Exemplo 1: pagamento à vista, coroa com laboratório.", {b:true});
-  var r1 = [["Item","Valor"],["Recebido do paciente",brl(e1.rec)],["Custo laboratorial (adiantado pela CLÍNICA)",brl(e1.lab)]];
-  if (div) r1.push(["Taxa de meio de pagamento (" + String(d.taxaPct).replace(".", ",") + "%)", brl(e1.tax)]);
-  r1.push(["Base de cálculo", brl(e1.base)]);
-  r1.push(["Repasse ao PROFISSIONAL (" + pct + "% da base)", brl(e1.prof)]);
-  r1.push(["Parte da CLÍNICA (" + pcl + "% da base), além do laboratório que já pagou", brl(e1.cli)]);
-  tb(r1, [11,5]);
-  p("Exemplo 2: o mesmo procedimento pago em 3 parcelas de " + brl(1000) + ".", {b:true});
-  var labs3 = [r2(Lc/3), r2(Lc/3), r2(Lc - 2*r2(Lc/3))], r2rows = [["Parcela","Laboratório proporcional" + (div ? " e taxa" : ""),"Base","Repasse"]], tl = 0, tbase = 0, tprof = 0;
-  labs3.forEach(function(l){ var x = row1(1000, l); tl += l + x.tax; tbase += x.base; tprof += x.prof; r2rows.push([brl(1000), brl(l) + (div ? " + " + brl(x.tax) : ""), brl(x.base), brl(x.prof)]); });
-  r2rows.push(["Total", brl(r2(tl)), brl(r2(tbase)), brl(r2(tprof))]);
-  tb(r2rows, [3.2,6.3,3.2,3.3]);
-  p("Exemplo 3: refação por erro técnico do PROFISSIONAL.", {b:true});
-  tb([["Item","Valor"],["Repasse do Exemplo 1", brl(e1.prof)],["Custo da refação (suportado pelo PROFISSIONAL)", "− " + brl(Lc)],["Repasse líquido do procedimento", brl(r2(e1.prof - Lc))]], [11,5]);
+  var n = 1;
+  if (usaPct){
+    p("Exemplo " + n + ": pagamento à vista, coroa com laboratório" + (modo === "misto" ? " (procedimento pago por percentual)" : "") + ".", {b:true}); n++;
+    var r1 = [["Item","Valor"],["Recebido do paciente",brl(e1.rec)],["Custo laboratorial (adiantado pela CLÍNICA)",brl(e1.lab)]];
+    if (div) r1.push(["Taxa de meio de pagamento (" + String(d.taxaPct).replace(".", ",") + "%)", brl(e1.tax)]);
+    r1.push(["Base de cálculo", brl(e1.base)]);
+    r1.push(["Repasse ao PROFISSIONAL (" + pct + "% da base)", brl(e1.prof)]);
+    r1.push(["Parte da CLÍNICA (" + pcl + "% da base), além do laboratório que já pagou", brl(e1.cli)]);
+    tb(r1, [11,5]);
+    p("Exemplo " + n + ": o mesmo procedimento pago em 3 parcelas de " + brl(1000) + ".", {b:true}); n++;
+    var labs3 = [r2(Lc/3), r2(Lc/3), r2(Lc - 2*r2(Lc/3))], r2rows = [["Parcela","Laboratório proporcional" + (div ? " e taxa" : ""),"Base","Repasse"]], tl = 0, tbase = 0, tprof = 0;
+    labs3.forEach(function(l){ var x = row1(1000, l); tl += l + x.tax; tbase += x.base; tprof += x.prof; r2rows.push([brl(1000), brl(l) + (div ? " + " + brl(x.tax) : ""), brl(x.base), brl(x.prof)]); });
+    r2rows.push(["Total", brl(r2(tl)), brl(r2(tbase)), brl(r2(tprof))]);
+    tb(r2rows, [3.2,6.3,3.2,3.3]);
+    p("Exemplo " + n + ": refação por erro técnico do PROFISSIONAL.", {b:true}); n++;
+    tb([["Item","Valor"],["Repasse do primeiro exemplo", brl(e1.prof)],["Custo da refação (suportado pelo PROFISSIONAL)", "− " + brl(Lc)],["Repasse líquido do procedimento", brl(r2(e1.prof - Lc))]], [11,5]);
+  }
+  if (usaFixo){
+    var F1 = money((fixos[0] || {}).valor), F = F1 !== null ? F1 : 300;
+    p("Exemplo " + n + ": procedimento de valor fixo (valor fixo de " + brl(F) + "; paciente pagou " + brl(1500) + ").", {b:true}); n++;
+    tb([["Item","Valor"],["Recebido do paciente", brl(1500)],["Valor fixo ao PROFISSIONAL (não sofre dedução de laboratório nem de custos clínicos)", brl(F)],["Fica com a CLÍNICA, que paga estrutura, materiais e laboratório", brl(r2(1500 - F))]], [11,5]);
+    p("Exemplo " + n + ": o mesmo procedimento em 3 parcelas de " + brl(500) + ".", {b:true}); n++;
+    var pf = r2(F / 3);
+    tb([["Parcela recebida","Repasse proporcional"],[brl(500), brl(pf)],[brl(500), brl(pf)],[brl(500), brl(r2(F - 2*pf))],["Total", brl(F)]], [8,8]);
+    p("Se o valor recebido pelo procedimento for menor que o valor fixo, o repasse é limitado ao valor efetivamente recebido (cláusula 4.2).", {i:true});
+  }
   return B;
 }
 var api = {build:build, DEFAULTS:DEFAULTS, AREAS:AREAS, ext:ext};
@@ -619,8 +654,9 @@ var GROUPS = [
    ["pNome","Nome completo","t"],["pCpf","CPF","t"],["pCro","CRO-DF nº","t"],["pEnd","Endereço","t"],["pEmail","E-mail","t"],["pTel","Telefone","t"],
    ["pj","Atua por pessoa jurídica","b"],["pjRazao","Razão social da empresa","t","pj"],["pjCnpj","CNPJ da empresa","t","pj"],["pjEnd","Endereço da empresa","t","pj"]]],
  ["Repasse (cláusula 4)", [
-   ["pct","% do profissional sobre a base de cálculo (a clínica fica com o resto)","n"],
-   ["taxas","Taxas de cartão e antecipação","s",[["clinica","Custo da clínica (não deduz)"],["divide","Divididas (deduzem da base)"]]],
+   ["modo","Forma de repasse deste profissional","s",[["pct","Percentual sobre a base de cálculo"],["fixo","Valor fixo por procedimento"],["misto","Misto: percentual e valor fixo em alguns procedimentos"]]],
+   ["pct","% do profissional sobre a base de cálculo (a clínica fica com o resto)","n","pctmode"],
+   ["taxas","Taxas de cartão e antecipação","s",[["clinica","Custo da clínica (não deduz)"],["divide","Divididas (deduzem da base)"]],"pctmode"],
    ["taxaPct","Taxa média de meio de pagamento (%)","n","divide"],
    ["diaRel","Relatório da clínica até o dia útil nº","n"],["contest","Dias úteis para contestar o relatório","n"],["diaPag","Repasse pago até o dia nº do mês seguinte","n"]]],
  ["Prazos e penalidades", [
@@ -642,7 +678,7 @@ function form(){
   GROUPS.forEach(function(g, gi){
     h += '<details class="ct-g"' + (gi < 3 ? " open" : "") + '><summary>' + g[0] + '</summary><div class="ct-fields">';
     g[1].forEach(function(f){
-      var k = f[0], v = cur(k), dep = f[3];
+      var k = f[0], v = cur(k), dep = f[2] === "s" ? f[4] : f[3];
       var wrap = (dep ? ' data-dep="' + dep + '"' : '');
       if (f[2] === "b") h += '<label class="ct-chk"' + wrap + '><input type="checkbox" data-f="' + k + '"' + (v ? " checked" : "") + '> ' + f[1] + '</label>';
       else if (f[2] === "s") h += '<label' + wrap + '>' + f[1] + '<select data-f="' + k + '">' + f[3].map(function(o){ return '<option value="' + o[0] + '"' + (v === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></label>';
@@ -650,6 +686,11 @@ function form(){
     });
     h += '</div></details>';
   });
+  h += '<details class="ct-g" data-dep="fixmode" open><summary>Valores fixos por procedimento (Anexo II)</summary><div class="ct-fields">';
+  (cur("fixos") || []).forEach(function(f, i){
+    h += '<div class="ct-area"><label>Procedimento<input type="text" data-fx="' + i + '.proc" value="' + esc(f.proc || "") + '" placeholder="ex.: restauração simples"></label><label>Valor fixo ao profissional (R$)<input type="text" data-fx="' + i + '.valor" value="' + esc(f.valor || "") + '" placeholder="ex.: 200"></label><button class="ct-btn" onclick="ctDelFx(' + i + ')">Remover linha</button></div>';
+  });
+  h += '<button class="ct-btn" onclick="ctAddFx()">+ Adicionar procedimento</button></div></details>';
   h += '<details class="ct-g"><summary>Anexo I: procedimentos autorizados</summary><div class="ct-fields">';
   C.AREAS.forEach(function(a, i){
     h += '<div class="ct-area"><b>' + a[0] + '</b>' + a[1].map(function(x, j){ var k = i + "." + j; return '<label class="ct-chk"><input type="checkbox" data-chk="' + k + '"' + ((S.chk || {})[k] ? " checked" : "") + '> ' + x + '</label>'; }).join("") + '</div>';
@@ -659,7 +700,7 @@ function form(){
 }
 function paper(){
   var data = {}, k; for (k in C.DEFAULTS) data[k] = cur(k);
-  data.chk = S.chk || {};
+  data.chk = S.chk || {}; data.fixos = cur("fixos");
   var B = C.build(data), h = "";
   B.forEach(function(b){
     if (b.t === "title") h += '<h2 class="ct-t">' + fmt(b.x) + '</h2>';
@@ -681,7 +722,7 @@ var EXPLICA = [
  {n:"1", t:"Objeto e definições", diz:"Diz o que o profissional vai fazer (os procedimentos do Anexo I) e define quatro termos usados no cálculo do repasse: honorários recebidos, custo laboratorial, base de cálculo e custos clínicos.", porq:"A maior fonte de briga entre clínica e dentista é «o que entra na conta». Definir os termos no começo evita que cada um interprete do seu jeito. A lista de procedimentos impede que alguém faça algo para o qual não está habilitado.", ex:"Honorários recebidos são só o dinheiro que realmente caiu na conta da clínica, não o valor do orçamento. Uma coroa orçada em R$ 3.000 que o paciente ainda não pagou não conta."},
  {n:"2", t:"Autonomia e natureza da relação", diz:"O profissional decide sozinho como tratar o paciente. O contrato é civil: não é emprego, não tem chefe, jornada fixa nem exclusividade. Ele combina os horários e pode atender em outros lugares.", porq:"É a proteção contra a Justiça do Trabalho reconhecer vínculo de emprego. Quando a clínica manda no dia a dia do dentista, o juiz pode dizer que ele é empregado e a clínica paga férias, 13º e FGTS retroativos. Seguir regras de biossegurança não é subordinação, e o contrato deixa isso escrito.", ex:"A clínica pode exigir que o dentista use máscara e esterilize o material. Não pode mandar nele qual técnica usar nem obrigá-lo a cumprir um turno fixo."},
  {n:"3", t:"Estrutura e materiais", diz:"A clínica fornece consultório, recepção, esterilização, prontuário e os materiais de consumo padrão. Material fora do padrão só com autorização por escrito, senão o custo extra é do profissional.", porq:"Os 65% da clínica pagam essa estrutura. A regra do material fora do padrão evita que o dentista peça uma marca cara por preferência e a clínica arque com a diferença.", ex:"Se o dentista quiser um biomaterial de marca importada que a clínica não usa, a clínica precisa concordar antes. Sem acordo, a diferença sai do repasse dele."},
- {n:"4", t:"Remuneração e repasse", diz:"O profissional recebe 35% e a clínica 65% da «base de cálculo», que é o valor recebido menos o custo do laboratório. Só o laboratório sai antes. O laboratório é comprovado com nota, a refação tem regra, só vale o dinheiro que entrou, há relatório mensal e prazo de pagamento, e o paciente só paga à clínica.", porq:"É o coração do contrato e onde mais há conflito. O laboratório sai antes porque é um custo que a clínica paga a um terceiro por conta do caso. Os demais custos ficam com a clínica porque são do negócio dela. A prova do custo, a refação e a cobrança só pela clínica protegem a clínica de repasses indevidos. O relatório, o prazo e a contestação protegem o dentista de ficar sem saber quanto vai receber.", ex:"Coroa recebida R$ 3.000, laboratório R$ 400. Base R$ 2.600. O profissional recebe 35% (R$ 910) e a clínica fica com 65% (R$ 1.690) mais os R$ 400 que já pagou ao laboratório."},
+ {n:"4", t:"Remuneração e repasse", diz:"A remuneração pode ser em percentual (ex.: 35% para o profissional e 65% para a clínica, sobre a «base de cálculo», que é o valor recebido menos o custo do laboratório) ou em valor fixo por procedimento (ex.: R$ 200, R$ 300 ou R$ 500), ou uma mistura dos dois, escolhida na tela. No percentual, só o laboratório sai antes. O laboratório é comprovado com nota, a refação tem regra, só vale o dinheiro que entrou, há relatório mensal e prazo de pagamento, e o paciente só paga à clínica.", porq:"É o coração do contrato e onde mais há conflito. O laboratório sai antes porque é um custo que a clínica paga a um terceiro por conta do caso. Os demais custos ficam com a clínica porque são do negócio dela. A prova do custo, a refação e a cobrança só pela clínica protegem a clínica de repasses indevidos. O relatório, o prazo e a contestação protegem o dentista de ficar sem saber quanto vai receber.", ex:"Percentual: coroa recebida R$ 3.000, laboratório R$ 400, base R$ 2.600. O profissional recebe 35% (R$ 910) e a clínica fica com 65% (R$ 1.690) mais os R$ 400 que já pagou ao laboratório. Valor fixo: se o valor fixo da restauração é R$ 200 e o paciente pagou R$ 450, o profissional recebe R$ 200 e a clínica fica com o resto, pagando material e laboratório."},
  {n:"5", t:"Responsabilidade", diz:"Cada um responde pelo que fez. O profissional responde pelos atos clínicos dele, e a clínica responde ao paciente como a lei manda. Entre os dois, paga quem deu causa. O profissional mantém seguro de responsabilidade civil.", porq:"Perante o paciente, a lei (Código de Defesa do Consumidor) pode responsabilizar a clínica mesmo que o erro tenha sido do dentista. O contrato não muda isso, mas garante que a clínica possa cobrar do dentista a parte dele. O seguro garante que haja dinheiro para pagar uma indenização.", ex:"Se um paciente processa a clínica por um erro comprovado do dentista, a clínica paga ao paciente e depois cobra o valor do dentista, na proporção da culpa dele."},
  {n:"6", t:"Prontuário, consentimento e retornos", diz:"Todo atendimento é registrado em até 24 horas, o paciente assina o consentimento antes de procedimentos mais sérios, o prontuário fica com a clínica, e o profissional acompanha o paciente depois.", porq:"O prontuário e o consentimento são a principal defesa de clínica e dentista em um processo. Sem registro, é a palavra do paciente contra a do profissional. Os retornos mostram quem arca com o retrabalho.", ex:"O paciente reclama que não foi avisado do risco de uma cirurgia. Com o termo assinado e o prontuário preenchido, a clínica e o dentista têm como provar o contrário."},
  {n:"7", t:"Sigilo, dados e publicidade", diz:"O profissional guarda segredo dos pacientes e das informações da clínica (preços, margens, fornecedores), protege os dados conforme a LGPD, segue as regras de publicidade do CFO e só usa imagem de paciente com autorização. Quebra de sigilo gera multa.", porq:"Dado de saúde é sensível, e vazá-lo gera multa e processo. O CFO proíbe divulgar preço e promessa de resultado em publicidade odontológica. A multa dá peso à obrigação.", ex:"O dentista não pode postar a foto do «antes e depois» de um paciente sem autorização escrita, nem levar a lista de contatos da clínica ao sair."},
@@ -705,6 +746,7 @@ var ATENCAO = [
  {n:"4.2 e 4.3", t:"Base de cálculo e custo do laboratório", nivel:"Alta", porq:"É onde está o dinheiro. Qualquer erro aqui vira repasse errado, e repasse errado vira briga e processo.", conferir:"Confirme o percentual (35/65), se as taxas de cartão ficam com a clínica ou são divididas, e se a clínica tem as ordens de serviço e notas de cada laboratório.", risco:"Se não houver comprovação, o dentista pode questionar o desconto do laboratório, ou a clínica pode ficar sem como cobrar."},
  {n:"4.4", t:"Custos clínicos que não são deduzidos", nivel:"Alta", porq:"É a regra que você definiu: só o laboratório sai antes. Implantes e componentes pesam em cirurgias grandes.", conferir:"Releia a lista e confirme que implantes, componentes e biomateriais devem mesmo ficar com a clínica.", risco:"Se o dentista entender que implante é «custo do caso», cobrará dedução. Estando escrito, a regra é clara."},
  {n:"4.5 e 4.6", t:"Só o recebido, estornos e refação", nivel:"Alta", porq:"Protege contra pagar repasse de dinheiro que não entrou ou que voltou, e define quem paga quando o laboratório refaz um trabalho.", conferir:"Revise quem decide se o erro foi do dentista, do laboratório ou do paciente (apuração conjunta em 5 dias úteis).", risco:"Sem regra de refação, o custo costuma virar disputa a cada trabalho refeito."},
+ {n:"4.1 e Anexo II", t:"Valor fixo por procedimento", nivel:"Alta", porq:"Alguns profissionais recebem um valor fixo por procedimento (ex.: R$ 200, R$ 300, R$ 500). A tabela do Anexo II vira parte do contrato e define quanto ele recebe, não o percentual.", conferir:"Confira cada valor da tabela e a regra de que o valor fixo nunca excede o que o paciente realmente pagou. Lembre que, no valor fixo, o laboratório e os materiais são da clínica.", risco:"Valor fixo alto em procedimento com desconto grande pode deixar a clínica no prejuízo. Revise a tabela quando mudar os preços."},
  {n:"4.7 e 4.8", t:"Relatório, prazo e cobrança só pela clínica", nivel:"Alta", porq:"O relatório mensal e o prazo dão segurança ao dentista, e a cobrança exclusiva pela clínica protege a receita dela.", conferir:"Confirme se a clínica consegue emitir o relatório até o dia definido e pagar no dia combinado.", risco:"Atraso de repasse incontroverso por mais de 30 dias, após notificação, permite ao dentista rescindir na hora (cláusula 10.3)."},
  {n:"2", t:"Autonomia e ausência de vínculo", nivel:"Alta", porq:"É a base legal da parceria. Se a prática do dia a dia contradiz o contrato, a Justiça do Trabalho pode ignorar o papel.", conferir:"Na rotina, não imponha horário fixo, não mande na técnica e não exija exclusividade.", risco:"Reconhecimento de vínculo gera custos trabalhistas retroativos para a clínica."},
  {n:"5", t:"Responsabilidade e seguro", nivel:"Média", porq:"Define quem paga quando algo dá errado e garante que haja um seguro para cobrir.", conferir:"Defina a cobertura mínima do seguro e peça a apólice na assinatura.", risco:"Sem seguro, uma indenização grande pode não ser paga por quem causou o dano, e a clínica fica exposta."},
@@ -724,6 +766,7 @@ var MUDOU_REMOVIDO = [
  ["Tabela de definições longa, cláusulas de estrutura e de obrigações comuns","Versão anterior","Ficou enxuto: definições em 1.3 e as obrigações comuns foram absorvidas pelas cláusulas específicas."]
 ];
 var MUDOU_NOVO = [
+ ["Opção de valor fixo por procedimento (e modo misto)","Alguns profissionais recebem valor fixo por procedimento, não percentual. A tela permite escolher a forma de repasse de cada profissional e montar a tabela de valores."],
  ["Base de cálculo com desconto do laboratório","Sua regra: 35% só depois de tirar o laboratório. Antes, o contrato não dizia isso."],
  ["Prova do custo (ordem de serviço e nota)","Impede dedução sem documento e protege o dentista de descontos que ele não consegue conferir."],
  ["Regra de refação do laboratório","Define quem paga quando o laboratório refaz um trabalho."],
@@ -777,7 +820,7 @@ window.ctTab = function(t){
 };
 function toggleDeps(){
   document.querySelectorAll("[data-dep]").forEach(function(el){
-    var dep = el.dataset.dep, ok = dep === "pj" ? !!cur("pj") : (dep === "divide" ? cur("taxas") === "divide" : true);
+    var dep = el.dataset.dep, md = cur("modo"), ok = dep === "pj" ? !!cur("pj") : (dep === "divide" ? (cur("taxas") === "divide" && md !== "fixo") : (dep === "pctmode" ? md !== "fixo" : (dep === "fixmode" ? md !== "pct" : true)));
     el.style.display = ok ? "" : "none";
   });
 }
@@ -800,6 +843,8 @@ window.ctPrint = function(){
   window.addEventListener("afterprint", back);
   window.print();
 };
+window.ctAddFx = function(){ var l = (cur("fixos") || []).slice(); l.push({proc:"",valor:""}); S.fixos = l; save(); document.getElementById("ct-form").innerHTML = form(); refresh(); };
+window.ctDelFx = function(i){ var l = (cur("fixos") || []).slice(); l.splice(i, 1); S.fixos = l.length ? l : [{proc:"",valor:""}]; save(); document.getElementById("ct-form").innerHTML = form(); refresh(); };
 window.ctReset = function(){
   if (!confirm("Voltar todos os campos aos valores padrão? Os dados que você digitou serão apagados deste navegador.")) return;
   S = {}; save(); init();
@@ -810,6 +855,7 @@ function onInput(e){
     var def = C.DEFAULTS[d.f], v = t.type === "checkbox" ? t.checked : t.value;
     if (typeof def === "number") v = v === "" ? def : Number(v);
     S[d.f] = v;
+  } else if (d.fx){ var q = d.fx.split("."), l = (cur("fixos") || []).map(function(x){ return Object.assign({}, x); }); l[q[0]][q[1]] = t.value; S.fixos = l;
   } else if (d.chk){ S.chk = S.chk || {}; S.chk[d.chk] = t.checked; }
   else return;
   save(); refresh();
